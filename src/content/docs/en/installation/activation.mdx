@@ -1,6 +1,6 @@
 ---
 title: Activation
-description: How Row-Template becomes the page your subscribers see on 3X-UI, PasarGuard and Rebecca — what changes on each panel, doing it automatically or by hand, and confirming it worked.
+description: How Row-Template becomes the page your subscribers see on 3X-UI, PasarGuard, Rebecca, ov-panel and IDONT-PANEL — what changes on each panel, doing it automatically or by hand, and confirming it worked.
 ---
 
 Installing Row-Template puts the page on disk. **Activation** tells the panel to serve it. What that means depends on the panel, and on each one Row-Template changes as little as it can:
@@ -10,10 +10,12 @@ Installing Row-Template puts the page on disk. **Activation** tells the panel to
 | 3X-UI | One setting, `subThemeDir` | `sqlite3` is installed and the panel database is found | Yes, briefly |
 | PasarGuard | The page placed in PasarGuard's templates directory, and one marked block in `/opt/pasarguard/.env` | Always | Once, only if the panel is running |
 | Rebecca | The page placed in Rebecca's templates directory, and two fields of its subscription settings | Rebecca uses its default SQLite database and `sqlite3` is installed | Never |
+| ov-panel | The panel's one template file, `/opt/ov-panel/frontend/templates/subscription.html`, replaced — the original is saved aside first | Always (`subscription.html` itself is the only template the panel renders) | Once, only if `ov-panel.service` is running |
+| IDONT-PANEL | The page placed in the panel's templates directory (`/var/lib/idontpanel/templates/row-template/index.html`), and one marked block in the panel's `.env` (`/opt/idontpanel/.env`) | Always | Once, only if the panel is running (`docker compose up -d`) |
 
 The panel then serves the page to browsers that open a subscription link, filling in each subscriber's own data. VPN apps that fetch the same link keep receiving normal subscription content.
 
-On PasarGuard and Rebecca, activation is a **transaction**: the panel's settings are snapshotted (under `backups.v2/` in the install directory), changed and verified, and — if any step fails — restored exactly from the snapshot, and the restore is confirmed by reading the settings back.
+On PasarGuard, Rebecca, ov-panel and IDONT-PANEL, activation is a **transaction**: the panel's state is snapshotted (under `backups.v2/` in the install directory), changed and verified, and — if any step fails — restored exactly from the snapshot, and the restore is confirmed by reading the state back.
 
 ## 3X-UI
 
@@ -107,9 +109,44 @@ If a custom templates directory is already set, keep it and copy `/var/lib/rebec
 
 **What still takes precedence:** an admin's own subscription template settings. `row-template verify` reports how many admins have one.
 
+## ov-panel
+
+Always automatic. ov-panel's subscription route renders **one** template file, `/opt/ov-panel/frontend/templates/subscription.html`, built with Jinja2; there is no setting or environment variable that chooses another page. Row-Template therefore replaces that file in one step:
+
+1. the file that was there is copied aside first, to `/etc/row-template/saved/ov-panel-subscription.html` — under Row-Template's own directory, never inside ov-panel's tree. That saved copy is written once and never overwritten, so it always holds the panel's own original;
+2. the generated page is written under a temporary name and renamed over `subscription.html`;
+3. a running `ov-panel.service` is restarted once so the panel reloads the template; a stopped panel is not started.
+
+The page receives only what ov-panel's own template receives: the subscriber's name, expiry date (`expiry_date`, a calendar date), traffic used and total, whether the account is active, and the OpenVPN download addresses of reachable nodes. There is **no `/info` endpoint**, so the page does not refresh while it is open, shows no online status and offers no app list — and the OpenVPN download addresses are carried in the page data but not drawn as buttons yet.
+
+**Restoring the original.** Uninstall, `row-template rollback` and an automatic rollback after a failed activation put the saved original back — only while `subscription.html` is still Row-Template's page and the saved copy still matches the SHA-256 recorded at activation. If an ov-panel update or your own edit replaced `subscription.html`, Row-Template refuses to overwrite it and tells you where the saved copy is (`/etc/row-template/saved/ov-panel-subscription.html`), so you can decide yourself.
+
+## IDONT-PANEL
+
+Always automatic. IDONT-PANEL is a PasarGuard fork: its subscription page is a Jinja2 template, selected through the panel's `.env`. The page is placed at:
+
+```text
+/var/lib/idontpanel/templates/row-template/index.html
+```
+
+— or inside your own `CUSTOM_TEMPLATES_DIRECTORY` when the panel already sets one (written only when unset). Then this block is appended to `/opt/idontpanel/.env`:
+
+```text
+# >>> row-template (managed by Row-Template; do not edit) nl=0 >>>
+CUSTOM_TEMPLATES_DIRECTORY = "/var/lib/pasarguard/templates"
+SUBSCRIPTION_PAGE_TEMPLATE = "row-template/index.html"
+# <<< row-template <<<
+```
+
+`CUSTOM_TEMPLATES_DIRECTORY` is the **container** path mapped to the panel's data directory (`/var/lib/idontpanel` on the host is `/var/lib/pasarguard` inside the container), so `/var/lib/idontpanel/templates` is written as `/var/lib/pasarguard/templates` — the same value PasarGuard's own container uses. The last assignment of a key wins, so none of your own lines is edited, and uninstall removes the block so `.env` returns to its exact previous bytes. The running member of the `idontpanel` compose project is restarted once (`docker compose up -d`); a stopped panel is not started.
+
+**What still takes precedence:** an admin with their own subscription template (`sub_template`), an admin who chose a catalogue template in the panel (`subscription_template_key`), and the panel-wide **disable subscription template** setting. `row-template verify` reports all of them.
+
+If the automatic step could not run, the installer prints the same thing by hand: copy the generated page to `/var/lib/idontpanel/templates/row-template/index.html`, set the two keys above in `/opt/idontpanel/.env`, and recreate the panel with `docker compose up -d`.
+
 ## Activating later
 
-The interactive manager can check and apply activation at any time: run `row-template`, then choose **5 — Activate / Re-apply theme**. It shows the current state, asks before changing anything, and runs the live checks afterwards. On PasarGuard and Rebecca it regenerates the page first, so what is activated is exactly what `verify` checks.
+The interactive manager can check and apply activation at any time: run `row-template`, then choose **5 — Activate / Re-apply theme**. It shows the current state, asks before changing anything, and runs the live checks afterwards. On PasarGuard, Rebecca, ov-panel and IDONT-PANEL it regenerates the page first, so what is activated is exactly what `verify` checks.
 
 ## Confirm it works
 
@@ -119,7 +156,7 @@ Open any client's subscription link in a browser. You should see the Row-Templat
 row-template verify
 ```
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 | Line | Meaning |
@@ -155,6 +192,31 @@ The `subThemeDir` and live checks need `sqlite3` to find a subscription to test 
 | `warn panel rebecca: … admin(s) override the subscription page …` | Those admins' users keep their own page. |
 
 </Tab>
+<Tab>
+
+| Line | Meaning |
+|---|---|
+| `ok   ov-panel selects the Row-Template page, and the placed page is current.` | `/opt/ov-panel/frontend/templates/subscription.html` is the generated page. |
+| `FAIL ov-panel's Row-Template page is out of step (see above); …` | The placed page differs from the generated one — re-apply it from the manager (**5 — Activate / Re-apply theme**). |
+| `Live check skipped (not available for this panel layout).` | Always, on ov-panel: it has no endpoint that reports the page it serves. |
+| `warn the running ov-panel does not use the Row-Template page yet; restart the panel.` | `systemctl restart ov-panel.service`, then verify again. |
+| `warn ov-panel does not select the Row-Template page; activate it from the manager.` | Not activated, or the page was replaced since — see [Troubleshooting](/docs/help/troubleshooting/). |
+| `warn panel openvpn: …` | The adapter's own reason, such as a page that was changed after Row-Template replaced it. |
+
+</Tab>
+<Tab>
+
+| Line | Meaning |
+|---|---|
+| `ok   IDONT PANEL selects the Row-Template page, and the placed page is current.` | `.env` selects the page, and the placed copy is the one just generated. |
+| `ok   Live check: the running IDONT PANEL uses the Row-Template page.` | The running container reads the setting and can see the page (Docker install). |
+| `warn the running IDONT PANEL does not use the Row-Template page yet; restart the panel.` | `docker compose up -d` in `/opt/idontpanel`, then verify again. |
+| `warn IDONT PANEL does not select the Row-Template page; activate it from the manager.` | Not activated yet. |
+| `warn panel idont: … admin(s) set their own subscription page (sub_template) …` | Those admins' users keep their own page. |
+| `warn panel idont: … admin(s) chose a catalogue template (subscription_template_key) …` | That template overrides the `.env` selection for their users. |
+| `warn panel idont: the panel's 'disable subscription template' setting is on …` | Browsers get the raw subscription: turn the setting off in the panel. |
+
+</Tab>
 </Tabs>
 
 [All verify checks →](/docs/management/verify/)
@@ -164,5 +226,7 @@ The `subThemeDir` and live checks need `sqlite3` to find a subscription to test 
 - **3X-UI:** clear **Sub Theme Directory** in the panel and save: 3X-UI goes back to its built-in page, and Row-Template stays installed.
 - **PasarGuard:** remove the `row-template` block from `/opt/pasarguard/.env` and restart the panel.
 - **Rebecca:** in **Settings → Subscription → Templates**, set **Subscription page template** back to `subscription/index.html`, Rebecca's own page.
+- **ov-panel:** put back the original `/opt/ov-panel/frontend/templates/subscription.html` that Row-Template saved at `/etc/row-template/saved/ov-panel-subscription.html`, then restart `ov-panel.service`.
+- **IDONT-PANEL:** remove the `row-template` block from `/opt/idontpanel/.env` and recreate the panel with `docker compose up -d`.
 
 `row-template uninstall` does all of this for you, and on each panel changes only what Row-Template itself set. See [Uninstalling](/docs/management/uninstall/).

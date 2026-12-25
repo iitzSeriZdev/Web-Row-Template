@@ -1,6 +1,6 @@
 ---
 title: Requirements
-description: What the server needs before you install Row-Template on 3X-UI, PasarGuard or Rebecca, and how to check each item.
+description: What the server needs before you install Row-Template on 3X-UI, PasarGuard, Rebecca, ov-panel or IDONT-PANEL, and how to check each item.
 ---
 
 Row-Template runs on the same server as your panel. It needs nothing beyond standard Linux tools; the one optional extra, `sqlite3`, lets it activate itself on 3X-UI and Rebecca instead of asking you to set a value in the panel.
@@ -9,11 +9,11 @@ Row-Template runs on the same server as your panel. It needs nothing beyond stan
 
 | Requirement | Needed for | Required? |
 |---|---|---|
-| A supported panel: **3X-UI** (MHSanaei) **3.6.0 or newer**, **PasarGuard 5.x**, or **Rebecca 1.x** (the binary install) | Everything — the installer refuses a panel it cannot identify, a 3X-UI older than 3.6.0, and Rebecca's 0.0.x Docker image | Yes |
+| A supported panel: **3X-UI** (MHSanaei) **3.6.0 or newer**, **PasarGuard 5.x**, **Rebecca 1.x** (the binary install), **ov-panel** (primeZdev/ov-panel), or **IDONT-PANEL** (durwinam/IDONT-PANEL) | Everything — the installer refuses a panel it cannot identify, a 3X-UI older than 3.6.0, Rebecca's 0.0.x Docker image, and Ovira (detected, but its page cannot be replaced) | Yes |
 | Root access | Installing, configuring, updating, rolling back, uninstalling | Yes |
 | `bash`, `tar`, `sha256sum` (or `shasum`) | Verifying and extracting the release | Yes |
 | `curl` | Downloading the release; the live page checks | Yes, unless you [install from a local folder](/docs/installation/manual/) |
-| `flock` (util-linux) | PasarGuard and Rebecca: the activation transaction's lock | On PasarGuard and Rebecca — present on virtually every Linux system |
+| `flock` (util-linux) | PasarGuard, Rebecca, ov-panel and IDONT-PANEL: the activation transaction's lock | On those panels — present on virtually every Linux system |
 | `sqlite3` | 3X-UI: setting `subThemeDir` automatically and checking it. Rebecca: selecting the page automatically and checking it | Optional — without it, you set one value in the panel |
 | `systemd` with an `x-ui.service` unit | 3X-UI: stopping and restarting the panel around the automatic `subThemeDir` write | Optional |
 | HTTPS access to GitHub | The one-command install and `row-template update` | Unless you install from a local folder |
@@ -26,7 +26,7 @@ Row-Template adds no runtime to your server: no Node.js, no Python, no database,
 
 The installer detects which panel is installed. A panel counts as installed only when **two independent signs** of it agree; a panel that is only partly there is refused rather than guessed at. On a server with more than one supported panel, an interactive install asks which one to serve, and a scripted fresh install **must** name it with `RT_PANEL` — see [Environment variables](/docs/installation/environment/#panel-and-terminal).
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 The installer looks for the panel binary at `/usr/local/x-ui/x-ui`, then `/usr/local/bin/x-ui`, then any `x-ui` on your `PATH`, and for a systemd unit named `x-ui.service`. It reads the version from the binary:
@@ -62,6 +62,31 @@ systemctl status rebecca
 **Rebecca's Docker image is not supported.** Docker Hub's `rebeccapanel/rebecca` is still the 0.0.x Python edition, which renders pages from a different context and cannot render this one. The installer identifies the edition before it changes anything and refuses it; use Rebecca 1.x from its binary installer (`rebecca-binary.sh`) instead.
 
 Automatic activation needs Rebecca's default **SQLite** database and the `sqlite3` command. With MySQL/MariaDB the page is still placed, and you select it in the dashboard.
+
+</Tab>
+<Tab>
+
+ov-panel (primeZdev/ov-panel), the OpenVPN-only panel — FastAPI + Jinja2, run as `ov-panel.service` from `/opt/ov-panel`. The signs checked: the application `/opt/ov-panel/main.py` (naming `backend.app:api`), an `ov-panel.service` systemd unit, the panel database `ov-panel.db` (in `/var/lib/ov-panel` or `/opt/ov-panel/data`), and the `ov-panel` command at `/usr/local/bin/ov-panel`.
+
+```bash
+systemctl status ov-panel.service
+ls -l /opt/ov-panel/frontend/templates/subscription.html
+```
+
+Nothing extra is needed for automatic activation: Row-Template replaces the one template file, having saved the original, and restarts a running panel once.
+
+</Tab>
+<Tab>
+
+IDONT-PANEL (durwinam/IDONT-PANEL), a PasarGuard fork — laid out the way its official installer lays it out: app in `/opt/idontpanel` (legacy `/opt/pasarguardpro`), data in `/var/lib/idontpanel` (legacy `/var/lib/pasarguardpro`). The signs checked: `/opt/idontpanel/.env`; a compose file running `idont/panel` (project `idontpanel`, service `pasarguard`), or the `pasarguard.service` systemd unit (a source install); the `idontpanel` command at `/usr/local/bin/idontpanel`; and the data folder `/var/lib/idontpanel`.
+
+```bash
+ls -l /opt/idontpanel/.env
+docker compose -f /opt/idontpanel/docker-compose.yml ps   # the official (Docker) install
+systemctl status pasarguard.service                         # a source install
+```
+
+Nothing extra is needed for automatic activation: Row-Template appends the block to `.env` and restarts a running panel once.
 
 </Tab>
 </Tabs>

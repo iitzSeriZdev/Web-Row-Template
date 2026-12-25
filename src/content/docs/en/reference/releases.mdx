@@ -10,7 +10,7 @@ Releases are published at [github.com/iitzSeriZdev/Row-Template/releases](https:
 
 | Asset | Purpose |
 |---|---|
-| `row-template-<version>.tar.gz` | The payload: every design, built for each panel, the management library and its components, the `row-template` command, `install.sh`, `VERSION` |
+| `row-template-<version>.tar.gz` | The payload: every design, built for each supported panel, the management library and its components, the `row-template` command, `install.sh`, `VERSION` |
 | `SHA256SUMS` | The SHA-256 checksum of the tarball |
 | `manifest.txt` | `name`, `version`, `artifact`, `min_xui` and `created` — read as data, never executed. `min_xui` applies to 3X-UI only. |
 | `install.sh` | The bootstrap used by the one-command install |
@@ -26,14 +26,14 @@ sha256sum -c SHA256SUMS
 ```
 
 ```text
-row-template-1.4.0.tar.gz: OK
+row-template-1.5.0.tar.gz: OK
 ```
 
 Then, optionally, every file inside it:
 
 ```bash
-tar -xzf row-template-1.4.0.tar.gz
-cd row-template-1.4.0 && sha256sum -c SHA256SUMS --quiet && echo "all files OK"
+tar -xzf row-template-1.5.0.tar.gz
+cd row-template-1.5.0 && sha256sum -c SHA256SUMS --quiet && echo "all files OK"
 ```
 
 The installer performs the first check itself on every install and update, and refuses to continue on a mismatch.
@@ -51,7 +51,7 @@ It does **not**, on its own, prove **who** published it. Someone able to replace
 
 ## Signed tags
 
-A signed git tag would give cryptographic proof of authorship. No Row-Template release tag is signed so far — `v1.3.0`, `v1.3.1` and `v1.4.0` are plain tags, so `git tag -v v1.4.0` reports that there is nothing to verify — and trust rests on HTTPS and on control of the repository, as above. If a later release is tagged with a signature, verify it with `git tag -v` and that tag's name, against a key you already trust.
+A signed git tag would give cryptographic proof of authorship. No Row-Template release tag is signed so far — `v1.3.0`, `v1.3.1`, `v1.4.0` and `v1.5.0` are plain tags, so `git tag -v v1.5.0` reports that there is nothing to verify — and trust rests on HTTPS and on control of the repository, as above. If a later release is tagged with a signature, verify it with `git tag -v` and that tag's name, against a key you already trust.
 
 ## Reproducible builds
 

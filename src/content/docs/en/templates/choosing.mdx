@@ -1,7 +1,7 @@
 ---
 title: Choosing a Template
 nav: Choosing & Switching
-description: Compare the seventeen designs by layout, density and shape, then set one at install time or switch to it later — safely, with automatic restore.
+description: Compare the nineteen designs by layout, density and shape, then set one at install time or switch to it later — safely, with automatic restore.
 ---
 
 Because every design has the same features, choosing one is purely a matter of look and fit: how dense your subscribers like their information, how much they read on phones versus desktops, and what suits your brand. Every design is available on every supported panel.
@@ -32,7 +32,9 @@ Choose your Row-Template design
   …
   16  Meter
   17  Notebook
-  Select [1-17, Enter=Row]:
+  18  Superr
+  19  Dot
+  Select [1-19, Enter=Row]:
 ```
 
 For an unattended install, give the ID instead:
@@ -80,7 +82,7 @@ The switch is a single transaction:
 1. The new design's checksum is verified against the template store.
 2. A trial page is generated from it **with your current branding** — if that fails, nothing has changed yet.
 3. A backup of the current state is taken.
-4. The design is staged, your choice is saved, and the live page is regenerated and validated. On PasarGuard and Rebecca the copy in the panel's templates directory is replaced too; the panel's selection is not touched, and nothing is restarted.
+4. The design is staged, your choice is saved, and the live page is regenerated and validated. On PasarGuard, Rebecca and IDONT-PANEL the copy in the panel's templates directory is replaced too, and on ov-panel the one template file is; the panel's selection is not touched, and nothing is restarted.
 5. If any step after the backup fails, the backup is restored automatically and you are told what happened.
 
 Your branding is untouched by a switch: it belongs to you, not to the design.
@@ -100,7 +102,7 @@ row-template verify
 ```
 
 ```text
-  ok   Template store verified (17 design(s)).
+  ok   Template store verified (19 design(s)).
   ok   Template: Editorial
   ok   Canonical artifact matches the selected template.
 ```

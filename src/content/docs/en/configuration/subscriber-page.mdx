@@ -3,7 +3,7 @@ title: The Subscriber Page
 description: What your subscribers see and can do on the page — status, one-tap import, QR codes, the Configuration Explorer, languages and themes — what differs between panels, and what it never does.
 ---
 
-Everything on this page is the same in all seventeen designs; only where things sit and how they look changes. A few things depend on what your panel gives the page, and are marked below.
+Everything on this page is the same in all nineteen designs; only where things sit and how they look changes. A few things depend on what your panel gives the page, and are marked below.
 
 ## Status
 
@@ -12,15 +12,16 @@ The top of the page shows the subscription's state, the traffic used and remaini
 While the page stays open it **refreshes these figures from your own panel** — about every 15 seconds for an active subscription and every 60 seconds otherwise — and pauses while the tab is hidden. It asks each panel in its own way:
 
 - **3X-UI:** the page's own address with `?format=info`, answered in the page's own fields;
-- **PasarGuard and Rebecca** (since 1.4.0): the panel's `/<token>/info` address, answered in the panel's own format, which the page reads.
+- **PasarGuard and Rebecca** (since 1.4.0), **IDONT-PANEL** (since 1.5.0): the panel's `/<token>/info` address, answered in the panel's own format, which the page reads;
+- **ov-panel:** not at all — the panel has no live endpoint. The page shows the figures it was served with and starts no timer.
 
 A response the page does not recognise stops refreshing and leaves the figures it already has, rather than showing wrong values.
 
-A subscription that starts counting on first connection (**on hold**) is shown as active. On PasarGuard, which tells the page how long the hold lasts, the expiry reads that it starts on first connection and how many days it is then valid for; on Rebecca, which does not, the expiry is shown as unknown rather than guessed.
+A subscription that starts counting on first connection (**on hold**) is shown as active. On PasarGuard and IDONT-PANEL, which tell the page how long the hold lasts, the expiry reads that it starts on first connection and how many days it is then valid for; on Rebecca, which does not, the expiry is shown as unknown rather than guessed.
 
 ## Connect
 
-**Connect** offers the apps for the subscriber's platform, detected from the browser, with a one-tap import link. On PasarGuard, if you list your own applications in the panel, those are shown instead — see [below](#your-own-applications-pasarguard). Otherwise the page offers:
+**Connect** offers the apps for the subscriber's platform, detected from the browser, with a one-tap import link. On PasarGuard (since 1.4.0) and IDONT-PANEL (since 1.5.0), if you list your own applications in the panel, those are shown instead — see [below](#your-own-applications-pasarguard). Otherwise the page offers:
 
 | Platform | Apps |
 |---|---|
@@ -31,14 +32,15 @@ A subscription that starts counting on first connection (**on hold**) is shown a
 
 - **sing-box** imports your panel's JSON subscription, and **Clash Verge Rev** and **Mihomo Party** its Clash subscription. Each app is listed only when the page knows the address it needs — a button that cannot work is never shown:
   - **3X-UI:** when the panel publishes its JSON and Clash subscriptions;
-  - **PasarGuard:** the page is not given either address, so sing-box, Clash Verge Rev and Mihomo Party are not offered;
-  - **Rebecca:** the Clash apps use Rebecca's Clash Meta subscription; sing-box is not offered.
+  - **PasarGuard and IDONT-PANEL:** the page is not given either address, so sing-box, Clash Verge Rev and Mihomo Party are not offered;
+  - **Rebecca:** the Clash apps use Rebecca's Clash Meta subscription; sing-box is not offered;
+  - **ov-panel:** it serves OpenVPN only, so none of the built-in apps applies — the page shows the subscriber's name, status, traffic and expiry. The panel's OpenVPN download addresses are carried in the page data but are not drawn as download buttons yet.
 - **v2rayN** has no verified import link, so it offers **copy** instead.
 - **Shadowrocket** is marked as a paid app.
 
 ### Your own applications (PasarGuard)
 
-PasarGuard lets you list the applications your subscribers should use, in **Settings → Subscription → Applications**. When that list has entries, the Connect card shows them instead of the built-in apps (1.4.0):
+PasarGuard lets you list the applications your subscribers should use, in **Settings → Subscription → Applications**. When that list has entries, the Connect card shows them instead of the built-in apps (1.4.0 on PasarGuard; on IDONT-PANEL, a PasarGuard fork, since 1.5.0):
 
 - one tab for each platform your list covers — Android, iOS, Windows, macOS, Linux, Android TV and Apple TV — opening on the subscriber's own platform when it is there;
 - your **recommended** application first, marked as recommended, then the rest in your order;

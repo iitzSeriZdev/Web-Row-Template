@@ -18,9 +18,9 @@ RT_ASSUME_NONINTERACTIVE=1 RT_TEMPLATE=prism bash install.sh
 | `RT_SUPPORT_URL` | installer, `config` | The support link: `https://`, `http://`, `tg://` or `mailto:`. Empty clears it. |
 | `RT_LOGO_PATH` | installer, `config` | Path to a PNG, JPEG or WebP logo, at most 256 KiB, identified by its content. Symlinks are refused. |
 | `RT_LOGO_REMOVE` | installer, `config` | Any non-empty value removes the logo. Takes precedence over `RT_LOGO_PATH`. |
-| `RT_PANEL_BRANDING` | installer, `config` | PasarGuard and Rebecca (1.4.0): `1` takes the service name and support link from the panel's own subscription settings for any field `RT_SERVICE_NAME` / `RT_SUPPORT_URL` do not set; `0` never offers them. Unset, an interactive fresh install asks. See [Branding](/docs/configuration/branding/#from-your-panels-own-settings-pasarguard-rebecca). |
+| `RT_PANEL_BRANDING` | installer, `config` | PasarGuard and Rebecca (1.4.0), and IDONT-PANEL (1.5.0): `1` takes the service name and support link from the panel's own subscription settings for any field `RT_SERVICE_NAME` / `RT_SUPPORT_URL` do not set; `0` never offers them. Unset, an interactive fresh install asks. See [Branding](/docs/configuration/branding/#from-your-panels-own-settings-pasarguard-rebecca). |
 
-The design IDs are `row`, `editorial`, `canvas`, `prism`, `terminal`, `pulse`, `brutal`, `arcade`, `sketch`, `signature`, `saffron`, `pulsenova`, `prismnova`, `terminalnova`, `arcadenova`, `meter` and `notebook`.
+The design IDs are `row`, `editorial`, `canvas`, `prism`, `terminal`, `pulse`, `brutal`, `arcade`, `sketch`, `signature`, `saffron`, `pulsenova`, `prismnova`, `terminalnova`, `arcadenova`, `meter`, `notebook`, `superr` and `dot`.
 
 When one of these is set, the matching question is not asked. The installer reads the branding variables only on a **first** install; a repair keeps the existing configuration. To change branding later, use them with `row-template config`:
 
@@ -53,8 +53,8 @@ Whatever the source, the SHA-256 check is always performed. There is no variable
 
 | Variable | Effect |
 |---|---|
-| `RT_PANEL` | The panel to install for: `3xui`, `pasarguard` or `rebecca`. It must name a panel installed on this server. **Required for a scripted (non-interactive) fresh install on a server with more than one supported panel** — without it the installer stops before changing anything. An existing installation always keeps the panel it was installed for; naming another one is refused, so serving a different panel means `row-template uninstall` first. |
-| `RT_SMOKE_URL` | A subscription link for the live checks of `verify` and of the commands that change the page. On 3X-UI it replaces the test link otherwise found in the panel database. On PasarGuard and Rebecca — where Row-Template never looks up a subscription link itself — it is the only way to have the page a browser receives, and the content a VPN app receives, checked. |
+| `RT_PANEL` | The panel to install for: `3xui`, `pasarguard`, `rebecca`, `openvpn` (ov-panel) or `idont` (IDONT-PANEL). It must name a panel installed on this server; naming Ovira, which is detected only, stops the install before anything is changed. **Required for a scripted (non-interactive) fresh install on a server with more than one supported panel** — without it the installer stops before changing anything. An existing installation always keeps the panel it was installed for; naming another one is refused, so serving a different panel means `row-template uninstall` first. |
+| `RT_SMOKE_URL` | A subscription link for the live checks of `verify` and of the commands that change the page. On 3X-UI it replaces the test link otherwise found in the panel database. On PasarGuard, Rebecca, ov-panel and IDONT-PANEL — where Row-Template never looks up a subscription link itself — it is the only way to have the page a browser receives, and the content a VPN app receives, checked. |
 | `XUI_DB_FOLDER` | 3X-UI only: the folder holding the panel's `x-ui.db`, when it is not in a default location. If a database file is there, it is the only one considered — it is never skipped in favour of another. |
 | `NO_COLOR` | Any non-empty value turns off coloured output. Colour is also off whenever output is not a terminal. |
 

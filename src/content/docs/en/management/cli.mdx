@@ -4,7 +4,7 @@ nav: CLI Reference
 description: Every row-template command, its options, whether it needs root, what it prints and how it exits.
 ---
 
-The installer puts one command on your server, `/usr/local/bin/row-template`. It is a thin launcher for the management library in the install directory — `/etc/3x-ui/sub_templates/row-template` on 3X-UI, `/etc/row-template` on PasarGuard and Rebecca. The commands are the same on every panel.
+The installer puts one command on your server, `/usr/local/bin/row-template`. It is a thin launcher for the management library in the install directory — `/etc/3x-ui/sub_templates/row-template` on 3X-UI, `/etc/row-template` on PasarGuard, Rebecca, ov-panel and IDONT-PANEL. The commands are the same on every panel.
 
 ```bash
 row-template <command> [options]
@@ -39,11 +39,11 @@ Commands that change the system refuse to run without root:
 row-template version
 ```
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```text
-Row-Template 1.4.0
+Row-Template 1.5.0
 Panel: 3X-UI
 Supported 3x-ui minimum: 3.6.0
 Detected 3x-ui: 3.8.5
@@ -53,7 +53,7 @@ Detected 3x-ui: 3.8.5
 <Tab>
 
 ```text
-Row-Template 1.4.0
+Row-Template 1.5.0
 Panel: PasarGuard
 ```
 
@@ -61,8 +61,24 @@ Panel: PasarGuard
 <Tab>
 
 ```text
-Row-Template 1.4.0
+Row-Template 1.5.0
 Panel: Rebecca
+```
+
+</Tab>
+<Tab>
+
+```text
+Row-Template 1.5.0
+Panel: ov-panel
+```
+
+</Tab>
+<Tab>
+
+```text
+Row-Template 1.5.0
+Panel: IDONT PANEL
 ```
 
 </Tab>
@@ -88,7 +104,7 @@ Every command prints short status lines:
   FAIL verification FAILED (1 hard issue(s), 1 warning(s)).
 ```
 
-`ok` lines go to standard output; `warn` and `FAIL` lines go to standard error. Messages from a panel adapter start with the panel, such as `panel pasarguard:` or `panel rebecca:`. Colour is used only on a terminal, and never when `NO_COLOR` is set. Every `warn` and `FAIL` message is explained in the [error reference](/docs/help/errors/).
+`ok` lines go to standard output; `warn` and `FAIL` lines go to standard error. Messages from a panel adapter start with the panel id, such as `panel pasarguard:`, `panel rebecca:`, `panel openvpn:` or `panel idont:`. Colour is used only on a terminal, and never when `NO_COLOR` is set. Every `warn` and `FAIL` message is explained in the [error reference](/docs/help/errors/).
 
 ## Exit status
 

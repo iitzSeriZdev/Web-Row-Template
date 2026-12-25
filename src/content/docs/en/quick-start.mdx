@@ -1,6 +1,6 @@
 ---
 title: Quick Start
-description: Install Row-Template on a 3X-UI, PasarGuard or Rebecca server, make it the active subscription page, and confirm it works — in three steps.
+description: Install Row-Template on a 3X-UI, PasarGuard, Rebecca, ov-panel or IDONT-PANEL server, make it the active subscription page, and confirm it works — in three steps.
 ---
 
 This page is the short path. Every step links to the full explanation if you want it.
@@ -21,7 +21,7 @@ sudo -i
 
 Check your panel is one Row-Template supports:
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 The version must be **3.6.0 or newer**:
@@ -50,6 +50,26 @@ systemctl status rebecca
 ```
 
 </Tab>
+<Tab>
+
+ov-panel (primeZdev/ov-panel), the OpenVPN-only panel — FastAPI + Jinja2, run as `ov-panel.service` from `/opt/ov-panel`:
+
+```bash
+systemctl status ov-panel.service
+ls -l /opt/ov-panel/frontend/templates/subscription.html
+```
+
+</Tab>
+<Tab>
+
+IDONT-PANEL (durwinam/IDONT-PANEL), a PasarGuard fork — the official Docker install lays it out at `/opt/idontpanel` with data in `/var/lib/idontpanel` (the legacy `/opt/pasarguardpro` layout is recognised too):
+
+```bash
+ls -l /opt/idontpanel/.env
+docker compose -f /opt/idontpanel/docker-compose.yml ps
+```
+
+</Tab>
 </Tabs>
 
 See [Requirements](/docs/requirements/) for everything the installer needs.
@@ -75,7 +95,7 @@ On 3X-UI the last question only appears when `sqlite3` is installed and the pane
 
 If the installer activated Row-Template for you, skip to `verify`. Otherwise:
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 In the panel open **Panel Settings → Subscription**, set **Sub Theme Directory** to exactly this path, and save:
@@ -100,6 +120,16 @@ Custom templates directory:   /var/lib/rebecca/templates
 ```
 
 </Tab>
+<Tab>
+
+The page is in place at `/opt/ov-panel/frontend/templates/subscription.html`. If you skipped activation, run `row-template` and choose **5 — Activate / Re-apply theme**, which puts the page back and restarts `ov-panel.service` once.
+
+</Tab>
+<Tab>
+
+Activation is automatic. If you skipped it, run `row-template` and choose **5 — Activate / Re-apply theme**.
+
+</Tab>
 </Tabs>
 
 Then check the whole installation:
@@ -119,7 +149,7 @@ Open any client's subscription link in a browser. You should see the Row-Templat
     Change your service name, support link and logo at any time.
   </Card>
   <Card title="Switch design" href="/docs/templates/choosing/" icon="panels-top-left">
-    Compare the seventeen designs and switch safely.
+    Compare the nineteen designs and switch safely.
   </Card>
   <Card title="The manager" href="/docs/management/manager/" icon="terminal">
     Run `row-template` for an interactive menu.

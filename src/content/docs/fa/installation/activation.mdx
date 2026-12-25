@@ -1,6 +1,6 @@
 ---
 title: فعال‌سازی
-description: Row-Template چطور در 3X-UI، PasarGuard و Rebecca به صفحه‌ای تبدیل می‌شود که مشترکان می‌بینند — آنچه روی هر پنل تغییر می‌کند، انجام خودکار یا دستی آن، و اطمینان از درستی کار.
+description: Row-Template چطور در 3X-UI، PasarGuard، Rebecca، ov-panel و IDONT-PANEL به صفحه‌ای تبدیل می‌شود که مشترکان می‌بینند — آنچه روی هر پنل تغییر می‌کند، انجام خودکار یا دستی آن، و اطمینان از درستی کار.
 ---
 
 نصب Row-Template صفحه را روی دیسک قرار می‌دهد. **فعال‌سازی** به پنل می‌گوید آن را ارائه کند. معنای آن به پنل بستگی دارد و Row-Template روی هر کدام کمترین تغییر ممکن را می‌دهد:
@@ -10,10 +10,12 @@ description: Row-Template چطور در 3X-UI، PasarGuard و Rebecca به صف�
 | 3X-UI | یک تنظیم، یعنی `subThemeDir` | `sqlite3` نصب باشد و پایگاه‌دادهٔ پنل پیدا شود | بله، کوتاه |
 | PasarGuard | صفحه در پوشهٔ تمپلیت‌های PasarGuard، و یک بلوک نشان‌دار در `/opt/pasarguard/.env` | همیشه | یک بار، فقط اگر پنل در حال اجرا باشد |
 | Rebecca | صفحه در پوشهٔ تمپلیت‌های Rebecca، و دو فیلد از تنظیمات اشتراکش | Rebecca از پایگاه‌دادهٔ پیش‌فرض SQLite استفاده کند و `sqlite3` نصب باشد | هرگز |
+| ov-panel | تنها فایل تمپلیت پنل، `/opt/ov-panel/frontend/templates/subscription.html`، جایگزین می‌شود — نسخهٔ اصلی اول کنار گذاشته می‌شود | همیشه (خود `subscription.html` تنها تمپلیتی است که پنل رندر می‌کند) | یک بار، فقط اگر `ov-panel.service` در حال اجرا باشد |
+| IDONT-PANEL | صفحه در `/var/lib/idontpanel/templates/row-template/index.html`، و یک بلوک نشان‌دار در `/opt/idontpanel/.env` | همیشه | یک بار، فقط اگر پنل در حال اجرا باشد (`docker compose up -d`) |
 
 از آن پس پنل صفحه را به مرورگرهایی که لینک اشتراک را باز می‌کنند ارائه می‌کند و اطلاعات هر مشترک را در آن قرار می‌دهد. اپ‌های VPN که همان لینک را دریافت می‌کنند همچنان محتوای معمولی اشتراک را می‌گیرند.
 
-در PasarGuard و Rebecca، فعال‌سازی یک **تراکنش** است: از تنظیمات پنل عکس فوری گرفته می‌شود (زیر `backups.v2/` در پوشهٔ نصب)، تغییر اعمال و بررسی می‌شود و — اگر هر مرحله شکست بخورد — دقیقاً از روی عکس فوری بازگردانده می‌شود، و بازگردانی با خواندن دوبارهٔ تنظیمات تأیید می‌شود.
+در PasarGuard، Rebecca، ov-panel و IDONT-PANEL، فعال‌سازی یک **تراکنش** است: وضعیت پنل عکس فوری گرفته می‌شود (زیر `backups.v2/` در پوشهٔ نصب)، تغییر اعمال و بررسی می‌شود و — اگر هر مرحله شکست بخورد — دقیقاً از روی عکس فوری بازگردانده می‌شود، و بازگردانی با خواندن دوبارهٔ تنظیمات تأیید می‌شود.
 
 ## 3X-UI
 
@@ -107,9 +109,44 @@ Custom templates directory:   /var/lib/rebecca/templates
 
 **آنچه همچنان اولویت دارد:** تنظیمات تمپلیت اشتراک اختصاصی یک ادمین. `row-template verify` گزارش می‌دهد چند ادمین چنین تنظیمی دارند.
 
+## ov-panel
+
+همیشه خودکار. مسیر اشتراک ov-panel فقط **یک** فایل تمپلیت را رندر می‌کند، `/opt/ov-panel/frontend/templates/subscription.html`، که با Jinja2 ساخته شده است؛ هیچ تنظیم یا متغیر محیطی‌ای صفحهٔ دیگری را انتخاب نمی‌کند. پس Row-Template آن فایل را در یک مرحله جایگزین می‌کند:
+
+1. فایلی که آنجا بوده اول کپی می‌شود به `/etc/row-template/saved/ov-panel-subscription.html` — زیر پوشهٔ خود Row-Template، هرگز داخل درخت خود ov-panel. این کپی ذخیره‌شده یک بار نوشته می‌شود و هرگز بازنویسی نمی‌شود، پس همیشه نسخهٔ اصلی خود پنل را نگه می‌دارد؛
+2. صفحهٔ تولیدشده با نامی موقت نوشته و روی `subscription.html` تغییر نام داده می‌شود؛
+3. `ov-panel.service` که در حال اجراست یک بار ری‌استارت می‌شود تا پنل تمپلیت را دوباره بارگذاری کند؛ پنل متوقف راه‌اندازی نمی‌شود.
+
+صفحه فقط همان چیزی را دریافت می‌کند که تمپلیت خود ov-panel دریافت می‌کند: نام مشترک، تاریخ انقضا (`expiry_date`، یک تاریخ تقویمی)، ترافیک مصرف‌شده و کل، فعال بودن حساب، و نشانی‌های دانلود OpenVPN گره‌های در دسترس. **نقطهٔ پایانی `/info` وجود ندارد**، پس صفحه تا وقتی باز است به‌روز نمی‌شود، وضعیت آنلاین نشان نمی‌دهد و فهرست اپ ندارد — و نشانی‌های دانلود OpenVPN در داده‌های صفحه حمل می‌شوند اما هنوز به‌صورت دکمه رسم نمی‌شوند.
+
+**بازگرداندن نسخهٔ اصلی.** حذف، `row-template rollback` و بازگردانی خودکار پس از فعال‌سازی ناموفق، نسخهٔ اصلی ذخیره‌شده را برمی‌گردانند — فقط تا وقتی `subscription.html` هنوز صفحهٔ Row-Template است و کپی ذخیره‌شده هنوز با SHA-256 ثبت‌شده هنگام فعال‌سازی می‌خواند. اگر به‌روزرسانی ov-panel یا ویرایش خودتان `subscription.html` را جایگزین کرده باشد، Row-Template از بازنویسی آن خودداری می‌کند و به شما می‌گوید کپی ذخیره‌شده کجاست (`/etc/row-template/saved/ov-panel-subscription.html`) تا خودتان تصمیم بگیرید.
+
+## IDONT-PANEL
+
+همیشه خودکار. IDONT-PANEL انشعابی از PasarGuard است: صفحهٔ اشتراکش یک تمپلیت Jinja2 است که از طریق `.env` پنل انتخاب می‌شود. صفحه در این مسیر قرار می‌گیرد:
+
+```text
+/var/lib/idontpanel/templates/row-template/index.html
+```
+
+— یا اگر `CUSTOM_TEMPLATES_DIRECTORY` خودتان را تنظیم کرده‌اید، داخل همان (فقط وقتی تنظیم نشده باشد نوشته می‌شود). سپس این بلوک به `/opt/idontpanel/.env` اضافه می‌شود:
+
+```text
+# >>> row-template (managed by Row-Template; do not edit) nl=0 >>>
+CUSTOM_TEMPLATES_DIRECTORY = "/var/lib/pasarguard/templates"
+SUBSCRIPTION_PAGE_TEMPLATE = "row-template/index.html"
+# <<< row-template <<<
+```
+
+`CUSTOM_TEMPLATES_DIRECTORY` مسیر **داخل کانتینر** است که به پوشهٔ دادهٔ پنل نگاشت می‌شود (`/var/lib/idontpanel` روی میزبان داخل کانتینر `/var/lib/pasarguard` است)، پس `/var/lib/idontpanel/templates` به‌صورت `/var/lib/pasarguard/templates` نوشته می‌شود — همان مقداری که کانتینر خود PasarGuard استفاده می‌کند. آخرین مقداردهی هر کلید اعمال می‌شود، پس هیچ‌کدام از خطوط خودتان ویرایش نمی‌شود، و حذف بلوک را برمی‌دارد تا `.env` به بایت‌های دقیق قبلی‌اش برگردد. عضو در حال اجرای پروژهٔ compose با نام `idontpanel` یک بار ری‌استارت می‌شود (`docker compose up -d` )؛ پنل متوقف راه‌اندازی نمی‌شود.
+
+**آنچه همچنان اولویت دارد:** ادمینی که تمپلیت اشتراک خودش را دارد (`sub_template`)، ادمینی که تمپلیتی از کاتالوگ را در پنل انتخاب کرده (`subscription_template_key`)، و تنظیم **disable subscription template** در کل پنل. `row-template verify` همهٔ آن‌ها را گزارش می‌دهد.
+
+اگر مرحلهٔ خودکار نتوانست اجرا شود، نصب‌کننده همان کار را دستی چاپ می‌کند: صفحهٔ تولیدشده را به `/var/lib/idontpanel/templates/row-template/index.html` کپی کنید، آن دو کلید بالا را در `/opt/idontpanel/.env` بگذارید و پنل را با `docker compose up -d` دوباره بسازید.
+
 ## فعال‌سازی در زمان دیگر
 
-منوی مدیریت تعاملی هر زمان می‌تواند فعال‌سازی را بررسی و اعمال کند: `row-template` را اجرا کنید و **5 — Activate / Re-apply theme** را انتخاب کنید. وضعیت فعلی را نشان می‌دهد، پیش از هر تغییری می‌پرسد و پس از آن بررسی‌های زنده را اجرا می‌کند. در PasarGuard و Rebecca اول صفحه را دوباره می‌سازد تا آنچه فعال می‌شود دقیقاً همان باشد که `verify` بررسی می‌کند.
+منوی مدیریت تعاملی هر زمان می‌تواند فعال‌سازی را بررسی و اعمال کند: `row-template` را اجرا کنید و **5 — Activate / Re-apply theme** را انتخاب کنید. وضعیت فعلی را نشان می‌دهد، پیش از هر تغییری می‌پرسد و پس از آن بررسی‌های زنده را اجرا می‌کند. در PasarGuard، Rebecca، ov-panel و IDONT-PANEL اول صفحه را دوباره می‌سازد تا آنچه فعال می‌شود دقیقاً همان باشد که `verify` بررسی می‌کند.
 
 ## اطمینان از درستی کار
 
@@ -119,7 +156,7 @@ Custom templates directory:   /var/lib/rebecca/templates
 row-template verify
 ```
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 | خط | معنی |
@@ -155,6 +192,31 @@ row-template verify
 | `warn panel rebecca: … admin(s) override the subscription page …` | کاربران آن ادمین‌ها صفحهٔ خودشان را می‌بینند. |
 
 </Tab>
+<Tab>
+
+| خط | معنی |
+|---|---|
+| `ok   ov-panel selects the Row-Template page, and the placed page is current.` | `/opt/ov-panel/frontend/templates/subscription.html` همان صفحهٔ تولیدشده است. |
+| `FAIL ov-panel's Row-Template page is out of step (see above); …` | صفحهٔ گذاشته‌شده با صفحهٔ تولیدشده فرق دارد — از منوی مدیریت (**5 — Activate / Re-apply theme**) دوباره اعمالش کنید. |
+| `Live check skipped (not available for this panel layout).` | همیشه، در ov-panel: هیچ نقطهٔ پایانی‌ای ندارد که صفحه‌ای را که ارائه می‌دهد گزارش کند. |
+| `warn the running ov-panel does not use the Row-Template page yet; restart the panel.` | `systemctl restart ov-panel.service`، سپس دوباره verify کنید. |
+| `warn ov-panel does not select the Row-Template page; activate it from the manager.` | فعال نشده، یا صفحه از آن پس جایگزین شده — [عیب‌یابی](/docs/help/troubleshooting/) را ببینید. |
+| `warn panel openvpn: …` | دلیل خود آداپتور، مثلاً صفحه‌ای که پس از جایگزینی توسط Row-Template تغییر کرده است. |
+
+</Tab>
+<Tab>
+
+| خط | معنی |
+|---|---|
+| `ok   IDONT PANEL selects the Row-Template page, and the placed page is current.` | `.env` صفحه را انتخاب می‌کند و نسخهٔ گذاشته‌شده همان است که همین حالا ساخته شده. |
+| `ok   Live check: the running IDONT PANEL uses the Row-Template page.` | کانتینرِ در حال اجرا تنظیم را می‌خواند و صفحه را می‌بیند (نصب Docker). |
+| `warn the running IDONT PANEL does not use the Row-Template page yet; restart the panel.` | `docker compose up -d` در `/opt/idontpanel`، سپس دوباره verify کنید. |
+| `warn IDONT PANEL does not select the Row-Template page; activate it from the manager.` | هنوز فعال نشده. |
+| `warn panel idont: … admin(s) set their own subscription page (sub_template) …` | کاربران آن ادمین‌ها صفحهٔ خودشان را می‌بینند. |
+| `warn panel idont: … admin(s) chose a catalogue template (subscription_template_key) …` | همان تمپلیت برای کاربران آن‌ها انتخاب `.env` را کنار می‌زند. |
+| `warn panel idont: the panel's 'disable subscription template' setting is on …` | مرورگرها اشتراک خام را می‌گیرند: این تنظیم را در پنل خاموش کنید. |
+
+</Tab>
 </Tabs>
 
 [همهٔ بررسی‌های verify ←](/docs/management/verify/)
@@ -164,5 +226,7 @@ row-template verify
 - **3X-UI:** در پنل **Sub Theme Directory** را خالی کنید و ذخیره کنید: 3X-UI به صفحهٔ داخلی خودش برمی‌گردد و Row-Template نصب باقی می‌ماند.
 - **PasarGuard:** بلوک `row-template` را از `/opt/pasarguard/.env` حذف کنید و پنل را ری‌استارت کنید.
 - **Rebecca:** در **Settings → Subscription → Templates** مقدار **Subscription page template** را به `subscription/index.html`، یعنی صفحهٔ خود Rebecca، برگردانید.
+- **ov-panel:** نسخهٔ اصلی `/opt/ov-panel/frontend/templates/subscription.html` را که Row-Template در `/etc/row-template/saved/ov-panel-subscription.html` ذخیره کرده برگردانید، سپس `ov-panel.service` را ری‌استارت کنید.
+- **IDONT-PANEL:** بلوک `row-template` را از `/opt/idontpanel/.env` حذف کنید و پنل را با `docker compose up -d` دوباره بسازید.
 
 `row-template uninstall` همهٔ این کارها را برایتان انجام می‌دهد و روی هر پنل فقط چیزی را تغییر می‌دهد که خود Row-Template تنظیم کرده بود. [حذف](/docs/management/uninstall/) را ببینید.

@@ -1,6 +1,6 @@
 ---
 title: Compatibility
-description: The panels, operating systems, browsers and apps Row-Template 1.4.0 supports, what it changes on each panel, and the limitations of 1.4.0.
+description: The panels, operating systems, browsers and apps Row-Template 1.5.0 supports, what it changes on each panel, and the limitations of 1.5.0.
 ---
 
 ## Panels
@@ -10,37 +10,63 @@ description: The panels, operating systems, browsers and apps Row-Template 1.4.0
 | [3X-UI](https://github.com/MHSanaei/3x-ui) (MHSanaei) | **Supported** since 1.0.0 | **3.6.0 or newer** |
 | [PasarGuard](https://github.com/PasarGuard/panel) | **Supported** since 1.3.0 | **5.x** — the official Docker install, or a source install (`pasarguard.service`) |
 | [Rebecca](https://github.com/rebeccapanel/Rebecca) | **Supported** since 1.3.0 | **1.x**, the Go edition — Rebecca's binary install (`rebecca-binary.sh`, run as `rebecca.service`) |
+| [ov-panel](https://github.com/primeZdev/ov-panel) (primeZdev/ov-panel) | **Supported** since 1.5.0 | The OpenVPN-only panel — FastAPI + Jinja2, run as `ov-panel.service` from `/opt/ov-panel` |
+| [IDONT-PANEL](https://github.com/durwinam/IDONT-PANEL) (durwinam/IDONT-PANEL) | **Supported** since 1.5.0 | A PasarGuard fork — `/opt/idontpanel`, data in `/var/lib/idontpanel` (legacy `/opt/pasarguardpro`) |
 | Rebecca Docker image (`rebeccapanel/rebecca`) | **Not supported** | 0.0.x, the Python edition. The installer identifies it and refuses it before changing anything. Use Rebecca 1.x from its binary installer (`rebecca-binary.sh`) instead. |
+| [Ovira](https://github.com/Erfan-XRay/Ovira) (Erfan-XRay/Ovira) | **Under research** — detected only | Its subscription page is compiled into the panel and themed only in Ovira's own settings. No custom-page file can be placed, so the installer detects it and refuses to change anything. |
 
-**Supported** means every capability is in place on that panel — detect, install, activate, verify, back up, restore and uninstall — and each is exercised by Row-Template's test suite, with each panel's pages rendered by that panel's real template engine. Before release, 1.4.0 was also validated on real panels — 3X-UI 3.8.5, PasarGuard 5.4.1 and Rebecca 1.x — including updates from the published 1.3.1 and rollbacks to it.
+**Supported** means every capability is in place on that panel — detect, install, activate, verify, back up, restore and uninstall — and each is exercised by Row-Template's test suite, with each panel's pages rendered by that panel's real template engine. On the 1.5.0 changes, the installer was also exercised end to end on a local Linux emulator harness (Git Bash plus shimmed `systemctl`, `sqlite3` and `docker`): 38 of 38 scenarios passed across ov-panel, IDONT-PANEL and Ovira, and the three earlier panels' tests stayed green; earlier releases were additionally validated on real panels (3X-UI 3.8.5, PasarGuard 5.4.1 and Rebecca 1.x). Ovira is not in the table below because it is not installable.
 
-| | 3X-UI | PasarGuard | Rebecca |
-|---|---|---|---|
-| **Template engine** | Go `html/template` | Jinja2 | pongo2 (Django-style, in Go) |
-| **Install directory** | `/etc/3x-ui/sub_templates/row-template` | `/etc/row-template` | `/etc/row-template` |
-| **What activation changes** | `subThemeDir` | one marked block in `/opt/pasarguard/.env` | two fields of the newest subscription settings row |
-| **Automatic activation needs** | `sqlite3` and the panel database | nothing extra | the default SQLite database and `sqlite3` |
-| **Restart on activation** | yes, briefly | once, only if running | never |
-| **Live status refresh** | yes | yes, since 1.4.0 | yes, since 1.4.0 |
-| **The panel's own application list** | — | yes, since 1.4.0 | — |
-| **Name and support link offered at install** | — | yes, since 1.4.0 (SQLite) | yes, since 1.4.0 (SQLite) |
+| | 3X-UI | PasarGuard | Rebecca | ov-panel | IDONT-PANEL |
+|---|---|---|---|---|---|
+| **Template engine** | Go `html/template` | Jinja2 | pongo2 (Django-style, in Go) | Jinja2 (Starlette) | Jinja2 |
+| **Install directory** | `/etc/3x-ui/sub_templates/row-template` | `/etc/row-template` | `/etc/row-template` | `/etc/row-template` | `/etc/row-template` |
+| **What activation changes** | `subThemeDir` | one marked block in `/opt/pasarguard/.env` | two fields of the newest subscription settings row | replaces `/opt/ov-panel/frontend/templates/subscription.html` (the original is saved and restored) | one marked block in `/opt/idontpanel/.env` |
+| **Automatic activation needs** | `sqlite3` and the panel database | nothing extra | the default SQLite database and `sqlite3` | nothing extra | nothing extra |
+| **Restart on activation** | yes, briefly | once, only if running | never | once, only if running | once, only if running |
+| **Live status refresh** | yes | yes, since 1.4.0 | yes, since 1.4.0 | — (the panel has no live endpoint) | yes, since 1.5.0 |
+| **The panel's own application list** | — | yes, since 1.4.0 | — | — | yes, since 1.5.0 |
+| **Name and support link offered at install** | — | yes, since 1.4.0 (SQLite) | yes, since 1.4.0 (SQLite) | — | — |
 
-The installer detects which panel is on the server. A panel counts as installed only when two independent signs of it agree (its configuration, its compose file or service, its command, its data folder); a panel that is only partly there is refused rather than guessed at. On a server with more than one supported panel, an interactive install asks which to serve, and a **scripted fresh install must set `RT_PANEL=3xui|pasarguard|rebecca`** — without it, the installer stops before changing anything. One installation serves one panel; re-runs and updates keep it.
+The installer detects which panel is on the server. A panel counts as installed only when two independent signs of it agree (its configuration, its compose file or service, its command, its data folder); a panel that is only partly there is refused rather than guessed at. On a server with more than one supported panel, an interactive install asks which to serve, and a **scripted fresh install must set `RT_PANEL=3xui|pasarguard|rebecca|openvpn|idont`** (`openvpn` is ov-panel; `idont` is IDONT-PANEL) — without it, the installer stops before changing anything. One installation serves one panel; re-runs and updates keep it, and serving another panel on the same server means `row-template uninstall` first.
 
-Why each design is built three times: the three panels do not share a template engine, and a page written for one is not valid in another. The visual layer is plain CSS and identical everywhere; for PasarGuard and Rebecca each design is wrapped in a small prelude that maps the panel's own data onto the page, inside an explicit autoescape block, so every value is escaped on every panel.
+Why each design is built once per engine: the five panels share three template engines, and a page written for one is not valid in another. The visual layer is plain CSS and identical everywhere. For **PasarGuard, IDONT-PANEL and ov-panel** (Jinja2) and **Rebecca** (pongo2) each design is wrapped in a small prelude that derives every value the page reads from the panel's own subscription data, inside an explicit autoescape block, so every value is escaped on every panel. Each panel's pages are tested by rendering them with that panel's real engine — Jinja2 for PasarGuard, IDONT-PANEL and ov-panel; pongo2 v6.1.0 for Rebecca — including hostile and malformed data.
+
+## ov-panel (primeZdev/ov-panel)
+
+- **Edition.** The OpenVPN-only panel — FastAPI + Jinja2, run as `ov-panel.service` from `/opt/ov-panel`, data in `/var/lib/ov-panel` (or `/opt/ov-panel/data`), command `ov-panel`. The installer's signs: the application `/opt/ov-panel/main.py` (naming `backend.app:api`), the `ov-panel.service` unit, the `ov-panel.db` database and the `ov-panel` command.
+- **Placement.** The generated page replaces `/opt/ov-panel/frontend/templates/subscription.html` — the one template the panel's subscription route renders — after the file that was there is saved aside at `/etc/row-template/saved/ov-panel-subscription.html` (under Row-Template's state directory, never in the panel tree). The saved copy is written once and never overwritten. A running `ov-panel.service` is restarted once so the panel reloads; a stopped panel is left stopped.
+- **Restoring the original.** Rollback, uninstall and an automatic rollback after a failed activation put the saved original back — only while `subscription.html` is still Row-Template's page and the saved copy still matches the SHA-256 recorded at activation. If an ov-panel update or your own edit replaced it, Row-Template refuses to overwrite and tells you where the saved copy is.
+- **What the page shows.** Only the facts the panel's subscription route passes to its template: name, expiry date (a calendar date, read as UTC midnight), used and total traffic (`total` NULL is shown as an unknown limit, never as 0), `is_active`, and the per-node OpenVPN download addresses it builds for reachable nodes. The panel has no `/info` endpoint, so there is no live refresh, no online status and no application list.
+- **Known limit.** The OpenVPN download addresses (`ovpn_download_links`) are carried in the page data but not drawn as download buttons yet.
+
+## IDONT-PANEL (durwinam/IDONT-PANEL)
+
+- **Edition.** A PasarGuard fork: the same Jinja2 page context (`user`, `brand_name`, `links`, `announce`, `announce_url`, `apps`) and the same `/<token>/info` live endpoint. Installed under `/opt/idontpanel` (legacy `/opt/pasarguardpro`), data in `/var/lib/idontpanel` (legacy `/var/lib/pasarguardpro`), command `idontpanel`; the Docker compose project is `idontpanel` (image `idont/panel`, service `pasarguard`), a source install runs as `pasarguard.service`. The same prelude and page as on PasarGuard are used.
+- **Placement and selection.** The page is placed at `/var/lib/idontpanel/templates/row-template/index.html` (or inside your own `CUSTOM_TEMPLATES_DIRECTORY`) and selected by a marked block appended to `/opt/idontpanel/.env` (`CUSTOM_TEMPLATES_DIRECTORY = "/var/lib/pasarguard/templates"` — the container path — and `SUBSCRIPTION_PAGE_TEMPLATE = "row-template/index.html"`). A running panel is restarted once (`docker compose up -d`); uninstall removes the block and `.env` returns to its exact previous bytes.
+- **What still takes precedence.** An admin's own subscription template (`sub_template`), an admin's catalogue choice (`subscription_template_key`), and the panel-wide **disable subscription template** setting; `row-template verify` reports all of them.
+- **Live status.** Refreshed from `/<token>/info` while the page is open, as on PasarGuard. An on-hold subscription keeps its duration (`on_hold_expire_duration`), as on PasarGuard since 1.5.0.
+- **Limits.** The panel's own name and support link are not read from its database at install; the page title and Clash templates are not produced.
 
 <div id="limitations-in-130" />
 
-## Limitations in 1.4.0
+<div id="limitations-in-140" />
 
+<div id="limitations-in-150" />
+
+## Limitations in 1.5.0
+
+- **ov-panel has no live refresh** — the panel has no live endpoint, so the page shows the figures it was served with and starts no timer — and its **OpenVPN download links are not drawn yet**.
+- **Ovira is detected only**: its subscription page is compiled into the panel and cannot be replaced; the installer refuses it and changes nothing.
+- **IDONT-PANEL's own name and support link** are not read from its database at install.
 - **Rebecca's Docker image is refused** (0.0.x, the Python edition), as above.
 - **Rebecca on MySQL/MariaDB** — or without `sqlite3` — needs its page selected by hand in **Settings → Subscription → Templates**; the page itself is still placed. 3X-UI without `sqlite3` likewise needs **Sub Theme Directory** set by hand.
-- **Panel settings that still take precedence:** an admin's own subscription template, on PasarGuard and Rebecca, and PasarGuard's **disable subscription template** setting. They are yours to change; `row-template verify` reports them.
+- **Panel settings that still take precedence:** an admin's own subscription template on PasarGuard, Rebecca and IDONT-PANEL; PasarGuard's and IDONT-PANEL's **disable subscription template** setting; on IDONT-PANEL also an admin's catalogue choice. They are yours to change; `row-template verify` reports them.
 - **PasarGuard's page title** (`subTitle`) and **Clash templates** are not produced — only the subscription page is.
-- **One-tap import** on PasarGuard offers no sing-box or Clash apps from the built-in list (the page is not given those addresses) — list your own in the panel to offer any; on Rebecca the Clash apps use its Clash Meta subscription, and sing-box is not offered.
+- **One-tap import** on PasarGuard and IDONT-PANEL offers no sing-box or Clash apps from the built-in list (the page is not given those addresses) — list your own in the panel to offer any; on Rebecca the Clash apps use its Clash Meta subscription, and sing-box is not offered; ov-panel serves OpenVPN only, so none of the built-in apps applies.
 - **PasarGuard application icons** are not shown: the page loads nothing from another site.
 - **The name and support link offered at install** are read from a SQLite database only.
-- **On-hold subscriptions** are shown as active. On PasarGuard, which tells the page how long the hold lasts, the expiry says it starts on first connection; on Rebecca, which does not, the expiry is shown as unknown rather than guessed.
+- **On-hold subscriptions** are shown as active. On PasarGuard and IDONT-PANEL, which tell the page how long the hold lasts, the expiry says it starts on first connection; on Rebecca, which does not, the expiry is shown as unknown rather than guessed.
 - **One panel per server.** An installation serves the panel it was installed for; serving another means `row-template uninstall` first.
 - **Rollback** restores Row-Template's page and recorded version, not the `row-template` manager itself, and never the panel; only the two newest backups are kept. See [Backups & Rollback](/docs/management/rollback/).
 
@@ -49,7 +75,7 @@ Why each design is built three times: the three panels do not share a template e
 | | |
 |---|---|
 | **Operating system** | Linux. Recommended: Ubuntu 24.04 LTS (x86_64). |
-| **Shell and tools** | `bash`, coreutils, `tar`, `sha256sum` or `shasum`, `curl`, `awk`, `sed`, `od`, `base64`; `flock` (util-linux) for PasarGuard and Rebecca |
+| **Shell and tools** | `bash`, coreutils, `tar`, `sha256sum` or `shasum`, `curl`, `awk`, `sed`, `od`, `base64`; `flock` (util-linux) for PasarGuard, Rebecca, ov-panel and IDONT-PANEL |
 | **Optional** | `sqlite3` (automatic activation on 3X-UI and Rebecca, and extra checks), `systemd` (3X-UI service restart around activation) |
 | **Runtime** | None — no Node.js, Python or database |
 
@@ -67,6 +93,7 @@ Why each design is built three times: the three panels do not share a template e
 
 | Row-Template | Panels | Notes |
 |---|---|---|
+| 1.5.0 | 3X-UI ≥ 3.6.0, PasarGuard 5.x, Rebecca 1.x, ov-panel, IDONT-PANEL | Fifteen designs rebuilt (Notebook and Meter unchanged), two new designs Superr and Dot (nineteen in all); new panels ov-panel and IDONT-PANEL, Ovira detected only; on-hold duration on IDONT-PANEL. From 1.4.0 or 1.3.x: [one update](/docs/management/updating/#upgrading-from-140). |
 | 1.4.0 | 3X-UI ≥ 3.6.0, PasarGuard 5.x, Rebecca 1.x | Every country's flag on every platform; PasarGuard's own applications; live status on PasarGuard and Rebecca; the panel's name and support link offered at install. From 1.3.x: [one update](/docs/management/updating/#upgrading-from-130-or-131). |
 | 1.3.1 | 3X-UI ≥ 3.6.0, PasarGuard 5.x, Rebecca 1.x | PasarGuard and Rebecca pages named after the subscriber; flags from ISO codes. |
 | 1.3.0 | 3X-UI ≥ 3.6.0, PasarGuard 5.x, Rebecca 1.x | PasarGuard and Rebecca support; Meter and Notebook — seventeen designs. From 1.1.0 or 1.2.0: [one update](/docs/management/updating/#upgrading-from-110-or-120). |

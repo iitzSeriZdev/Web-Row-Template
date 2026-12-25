@@ -6,27 +6,27 @@ description: Short answers to the questions people ask before and after installi
 
 ## Which panels are supported?
 
-**3X-UI** (MHSanaei) 3.6.0 or newer, **PasarGuard 5.x**, and **Rebecca 1.x** — the Go edition, from Rebecca's binary install. Rebecca's Docker image is still the 0.0.x Python edition, which cannot render the page; the installer refuses it without changing anything. See [Compatibility](/docs/reference/compatibility/).
+**3X-UI** (MHSanaei) 3.6.0 or newer, **PasarGuard 5.x**, **Rebecca 1.x** (the Go edition, from Rebecca's binary install), **ov-panel** (primeZdev/ov-panel, OpenVPN-only) and **IDONT-PANEL** (durwinam/IDONT-PANEL, a PasarGuard fork). Rebecca's Docker image is still the 0.0.x Python edition, which cannot render the page; the installer refuses it without changing anything. **Ovira** is only detected: its page is compiled into the binary and cannot be replaced. See [Compatibility](/docs/reference/compatibility/).
 
 ## Does Row-Template change or patch my panel?
 
-No. It installs into its own directory and changes as little as possible: on 3X-UI one setting, `subThemeDir`; on PasarGuard one marked block at the end of `.env`; on Rebecca two fields of its subscription settings. It never edits the panel's files, and never touches users, inbounds, clients, nodes or certificates. Uninstall puts each change back.
+No. It installs into its own directory and changes as little as possible: on 3X-UI one setting, `subThemeDir`; on PasarGuard and IDONT-PANEL one marked block at the end of `.env`; on Rebecca two fields of its subscription settings; on ov-panel it replaces the panel's one subscription template, keeping the original to put back. It never edits the rest of the panel's files, and never touches users, inbounds, clients, nodes or certificates. Uninstall puts each change back.
 
 ## Will my subscribers' VPN apps keep working?
 
-Yes. The page is served only to browsers; when a VPN app fetches the same link, the panel returns normal subscription content. `row-template verify` checks this for you on 3X-UI, and on PasarGuard and Rebecca when you give it a subscription link in `RT_SMOKE_URL`.
+Yes. The page is served only to browsers; when a VPN app fetches the same link, the panel returns normal subscription content. `row-template verify` checks this for you on 3X-UI, and on PasarGuard, Rebecca, ov-panel and IDONT-PANEL when you give it a subscription link in `RT_SMOKE_URL`.
 
 ## I run more than one panel on one server. Which one does Row-Template serve?
 
-The one you choose. An interactive install asks; a scripted fresh install must name it with `RT_PANEL=3xui`, `pasarguard` or `rebecca`, and stops before changing anything if it does not. One installation serves one panel, and updates keep it. To move it to another panel, run `row-template uninstall` first, then install again.
+The one you choose. An interactive install asks; a scripted fresh install must name it with `RT_PANEL` — `3xui`, `pasarguard`, `rebecca`, `openvpn` (ov-panel) or `idont` (IDONT-PANEL) — and stops before changing anything if it does not. One installation serves one panel, and updates keep it. To move it to another panel, run `row-template uninstall` first, then install again.
 
 ## Does the page send data anywhere?
 
-No. It makes no third-party requests — no CDNs, web fonts, analytics, or external QR and geolocation services. Its only request is the status refresh to the panel it was served from. On PasarGuard, the icons of the applications you list are not loaded for the same reason.
+No. It makes no third-party requests — no CDNs, web fonts, analytics, or external QR and geolocation services. Its only request is the status refresh to the panel it was served from (on panels with a live endpoint). On PasarGuard and IDONT-PANEL, the icons of the applications you list are not loaded for the same reason.
 
-## Why do the figures not refresh on PasarGuard and Rebecca?
+## Which panels refresh the figures while the page is open?
 
-They do from 1.4.0: the page asks each panel for the figures at its own `/<token>/info` address. In 1.3.x it showed the figures as of when it was opened. If they still do not refresh, see [Troubleshooting](/docs/help/troubleshooting/).
+All but ov-panel. On 3X-UI the page asks its own address with `?format=info`; on PasarGuard and Rebecca (since 1.4.0) and IDONT-PANEL (since 1.5.0) it asks the panel's `/<token>/info` address. **ov-panel has no live endpoint**, so there the page shows the figures it was served with. In 1.3.x only 3X-UI refreshed. If the figures still do not update, see [Troubleshooting](/docs/help/troubleshooting/).
 
 ## Do I need sqlite3?
 
@@ -50,7 +50,7 @@ On the command line, `update` always applies the latest release — that makes i
 
 ## Can I use my own design?
 
-Not in 1.4.0: only the seventeen shipped designs can be installed, each verified by its checksum. A proposal for custom templates is recorded in the project's design notes.
+Not in 1.5.0: only the nineteen shipped designs can be installed, each verified by its checksum. A proposal for custom templates is recorded in the project's design notes.
 
 ## Can I use it behind a reverse proxy or CDN?
 
@@ -78,7 +78,7 @@ Not as a public release. The fixes prepared under that number are included in 1.
 
 ## Can the page use the applications I listed in PasarGuard?
 
-Yes, from 1.4.0. When **Settings → Subscription → Applications** has entries, the Connect card shows those, with your descriptions and download links, instead of its built-in apps. [Details →](/docs/configuration/subscriber-page/#your-own-applications-pasarguard)
+Yes, from 1.4.0 — and on IDONT-PANEL, a PasarGuard fork, from 1.5.0. When **Settings → Subscription → Applications** has entries, the Connect card shows those, with your descriptions and download links, instead of its built-in apps. [Details →](/docs/configuration/subscriber-page/#your-own-applications-pasarguard)
 
 ## Is it free?
 

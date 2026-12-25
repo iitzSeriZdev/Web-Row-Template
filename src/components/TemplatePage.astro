@@ -38,8 +38,8 @@ const isDefault = tpl.id === TEMPLATE_META.default;
 <Code lang="bash" code={`RT_ASSUME_NONINTERACTIVE=1 RT_TEMPLATE=${tpl.id} \\\nbash <(curl -fsSL https://github.com/iitzSeriZdev/Row-Template/releases/latest/download/install.sh)`} themes={{ light: "github-light", dark: "github-dark" }} />
 <p>
   {fa
-    ? <>روی سروری که بیش از یک پنل پشتیبانی‌شده دارد، <code>RT_PANEL</code> را هم اضافه کنید (<code>3xui</code>، <code>pasarguard</code> یا <code>rebecca</code>). این تمپلیت روی هر سه پنل در دسترس است.</>
-    : <>On a server with more than one supported panel, add <code>RT_PANEL</code> as well (<code>3xui</code>, <code>pasarguard</code> or <code>rebecca</code>). This template is available on all three panels.</>}
+    ? <>روی سروری که بیش از یک پنل پشتیبانی‌شده دارد، <code>RT_PANEL</code> را هم اضافه کنید (<code>3xui</code>، <code>pasarguard</code>، <code>rebecca</code>، <code>openvpn</code> یا <code>idont</code>). این تمپلیت روی هر پنج پنل پشتیبانی‌شده در دسترس است.</>
+    : <>On a server with more than one supported panel, add <code>RT_PANEL</code> as well (<code>3xui</code>, <code>pasarguard</code>, <code>rebecca</code>, <code>openvpn</code> or <code>idont</code>). This template is available on all five supported panels.</>}
 </p>
 
 <h3 id="on-an-existing-install">{fa ? "روی نصب موجود" : "On an existing install"}</h3>

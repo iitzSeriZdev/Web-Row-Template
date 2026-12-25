@@ -17,6 +17,7 @@ import type { Locale } from "./i18n";
 
 export type Group =
   | "host" | "panel" | "download" | "install" | "activation" | "pasarguard" | "rebecca"
+  | "openvpn" | "idont" | "ovira"
   | "templates" | "branding" | "page" | "update" | "rollback" | "verify" | "uninstall"
   | "cli" | "safety";
 
@@ -36,6 +37,9 @@ export const GROUPS: { key: Group; en: string; fa: string; icon: string }[] = [
   { key: "activation", en: "Activation and live checks", fa: "فعال‌سازی و بررسی زنده", icon: "plug" },
   { key: "pasarguard", en: "PasarGuard", fa: "PasarGuard", icon: "container" },
   { key: "rebecca", en: "Rebecca", fa: "Rebecca", icon: "database" },
+  { key: "openvpn", en: "ov-panel", fa: "ov-panel", icon: "file-code" },
+  { key: "idont", en: "IDONT-PANEL", fa: "IDONT-PANEL", icon: "container" },
+  { key: "ovira", en: "Ovira", fa: "Ovira", icon: "shield-alert" },
   { key: "templates", en: "Designs and switching", fa: "تمپلیت‌ها و تعویض", icon: "panels-top-left" },
   { key: "branding", en: "Branding and configuration", fa: "برندینگ و پیکربندی", icon: "palette" },
   { key: "page", en: "Generating the page", fa: "ساخت صفحه", icon: "file-code" },
@@ -57,12 +61,16 @@ export const CONSTANTS: Record<string, string> = {
   RT_LOGO_MAX_BYTES: "262144",
   RT_BIN: "/usr/local/bin/row-template",
   RT_TEMPLATES_AVAILABLE:
-    "row editorial canvas prism terminal pulse brutal arcade sketch signature saffron pulsenova prismnova terminalnova arcadenova meter notebook",
-  RT_PANEL_IDS: "3xui pasarguard rebecca",
+    "row editorial canvas prism terminal pulse brutal arcade sketch signature saffron pulsenova prismnova terminalnova arcadenova meter notebook superr dot",
+  RT_PANEL_IDS: "3xui pasarguard rebecca openvpn idont ovira",
   RT_PG_DATA_DIR: "/var/lib/pasarguard",
   RT_PG_PAGE: "row-template/index.html",
   RT_PG_KEY_PAGE: "SUBSCRIPTION_PAGE_TEMPLATE",
   RT_RB_DATA_DIR: "/var/lib/rebecca",
+  RT_ID_DATA_DIR: "/var/lib/idontpanel",
+  RT_ID_PAGE: "row-template/index.html",
+  RT_ID_KEY_PAGE: "SUBSCRIPTION_PAGE_TEMPLATE",
+  RT_OV_UNIT: "ov-panel.service",
   RT_TXN_REQUIRED_APPLY_CAPABILITIES: "file_placement selection_write",
 };
 
@@ -118,7 +126,12 @@ const PLACEHOLDERS: Record<string, Record<Locale, string>> = {
   PANELS: { en: "panels", fa: "پنل‌ها" },
   BACKUP: { en: "backup", fa: "پشتیبان" },
   IMAGE: { en: "image", fa: "ایمیج" },
+  PAGE: { en: "path", fa: "مسیر" },
   N_PRESENT: { en: "n", fa: "n" },
+  // 1.5.0: ov-panel / IDONT-PANEL adapter messages
+  saved: { en: "path", fa: "مسیر" },
+  wt: { en: "state", fa: "وضعیت" },
+  k: { en: "n", fa: "n" },
   // 1.3.0 variables
   RT_PANEL: { en: "value", fa: "مقدار" },
   panel: { en: "panel", fa: "پنل" },

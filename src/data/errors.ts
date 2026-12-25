@@ -2272,9 +2272,9 @@ export const ENTRIES: ErrorEntry[] = [
   // --- choosing the panel (1.3.0) -----------------------------------------------
   {
     group: "panel",
-    texts: ["no supported panel was detected on this host: no 3x-ui installation, and no PasarGuard or Rebecca installation."],
+    texts: ["no supported panel was detected on this host: no 3x-ui, PasarGuard, Rebecca, ov-panel, IDONT PANEL or Ovira installation."],
     en: {
-      what: "The installer looked for all three supported panels and found none. A panel counts as installed only when two independent signs of it agree — for example its configuration and its service, or its compose file and its data folder. Nothing was changed.",
+      what: "The installer looked for all the panels Row-Template knows — 3X-UI, PasarGuard, Rebecca, ov-panel, IDONT PANEL and Ovira — and found none. A panel counts as installed only when two independent signs of it agree — for example its configuration and its service, or its compose file and its data folder. Nothing was changed.",
       fix: [
         "Run the installer on the server that runs your panel, as root.",
         "Install the panel with its official installer first. Rebecca must be the 1.x binary install.",
@@ -2282,8 +2282,8 @@ export const ENTRIES: ErrorEntry[] = [
       ],
     },
     fa: {
-      tr: "هیچ پنل پشتیبانی‌شده‌ای روی این سرور پیدا نشد: نه نصبی از 3x-ui و نه نصبی از PasarGuard یا Rebecca.",
-      what: "نصب‌کننده هر سه پنل پشتیبانی‌شده را جست‌وجو کرد و هیچ‌کدام را پیدا نکرد. یک پنل فقط وقتی نصب‌شده به حساب می‌آید که دو نشانهٔ مستقل از آن با هم بخوانند — مثلاً پیکربندی و سرویسش، یا فایل compose و پوشهٔ داده‌اش. هیچ تغییری اعمال نشده است.",
+      tr: "هیچ پنل پشتیبانی‌شده‌ای روی این سرور پیدا نشد: نه نصبی از 3x-ui، نه PasarGuard، Rebecca، ov-panel، IDONT PANEL یا Ovira.",
+      what: "نصب‌کننده همهٔ پنل‌هایی را که Row-Template می‌شناسد جست‌وجو کرد — 3X-UI، PasarGuard، Rebecca، ov-panel، IDONT PANEL و Ovira — و هیچ‌کدام را پیدا نکرد. یک پنل فقط وقتی نصب‌شده به حساب می‌آید که دو نشانهٔ مستقل از آن با هم بخوانند — مثلاً پیکربندی و سرویسش، یا فایل compose و پوشهٔ داده‌اش. هیچ تغییری اعمال نشده است.",
       fix: [
         "نصب‌کننده را روی سروری که پنل شما روی آن است و با root اجرا کنید.",
         "اول پنل را با نصب‌کنندهٔ رسمی خودش نصب کنید. Rebecca باید نسخهٔ 1.x با نصب باینری باشد.",
@@ -2312,7 +2312,7 @@ export const ENTRIES: ErrorEntry[] = [
   },
   {
     group: "panel",
-    texts: ["more than one panel is installed here (${PANELS}); choose one with RT_PANEL=3xui|pasarguard|rebecca."],
+    texts: ["more than one panel is installed here (${PANELS}); choose one with RT_PANEL=<panel id> ($RT_PANEL_IDS)."],
     en: {
       what: "More than one supported panel is installed on this server, and the installer is running without a terminal, so it cannot ask which one to serve. A scripted fresh install on such a server **must** name the panel. Nothing was changed.",
       fix: [
@@ -2321,7 +2321,7 @@ export const ENTRIES: ErrorEntry[] = [
       ],
     },
     fa: {
-      tr: "بیش از یک پنل اینجا نصب است (‹پنل‌ها›)؛ یکی را با `RT_PANEL=3xui|pasarguard|rebecca` انتخاب کنید.",
+      tr: "بیش از یک پنل اینجا نصب است (‹پنل‌ها›)؛ یکی را با `RT_PANEL=<panel id>` انتخاب کنید (شناسه‌ها: 3xui pasarguard rebecca openvpn idont ovira).",
       what: "بیش از یک پنل پشتیبانی‌شده روی این سرور نصب است و نصب‌کننده بدون ترمینال اجرا شده، پس نمی‌تواند بپرسد به کدام سرویس بدهد. نصب تازهٔ اسکریپتی روی چنین سروری **باید** پنل را نام ببرد. هیچ تغییری اعمال نشده است.",
       fix: [
         "نصب‌کننده را دوباره با `RT_PANEL` اجرا کنید و پنلی را که Row-Template باید به آن سرویس بدهد نام ببرید، مثلاً `RT_PANEL=pasarguard`.",
@@ -2332,19 +2332,19 @@ export const ENTRIES: ErrorEntry[] = [
   {
     group: "panel",
     texts: [
-      "RT_PANEL='$RT_PANEL' is not a panel Row-Template supports (3xui, pasarguard, rebecca).",
+      "RT_PANEL='$RT_PANEL' is not a panel Row-Template supports ($RT_PANEL_IDS).",
       "RT_PANEL=$RT_PANEL, but ${PANEL} was not detected on this host.",
     ],
     en: {
-      what: "`RT_PANEL` names the panel to install for. It must be exactly `3xui`, `pasarguard` or `rebecca`, and that panel must be installed on this server. Nothing was changed.",
+      what: "`RT_PANEL` names the panel to install for. It must be one of the panel ids Row-Template knows — `3xui`, `pasarguard`, `rebecca`, `openvpn`, `idont`, `ovira` — and that panel must be installed on this server. Nothing was changed.",
       fix: [
         "Correct the value — lowercase, no spaces — or unset it on a server with only one panel.",
         "If the panel is installed but not detected, check that it was installed with its official installer (Rebecca: the 1.x binary install).",
       ],
     },
     fa: {
-      tr: "`RT_PANEL='‹مقدار›'` پنلی نیست که Row-Template پشتیبانی کند (`3xui`، `pasarguard`، `rebecca`). / `RT_PANEL=‹مقدار›`، اما ‹پنل› روی این سرور پیدا نشد.",
-      what: "`RT_PANEL` پنلی را نام می‌برد که نصب برای آن انجام می‌شود. مقدارش باید دقیقاً `3xui`، `pasarguard` یا `rebecca` باشد و آن پنل باید روی همین سرور نصب باشد. هیچ تغییری اعمال نشده است.",
+      tr: "`RT_PANEL='‹مقدار›'` پنلی نیست که Row-Template پشتیبانی کند (3xui pasarguard rebecca openvpn idont ovira). / `RT_PANEL=‹مقدار›`، اما ‹پنل› روی این سرور پیدا نشد.",
+      what: "`RT_PANEL` پنلی را نام می‌برد که نصب برای آن انجام می‌شود. مقدارش باید یکی از شناسه‌های پنلی باشد که Row-Template می‌شناسد — `3xui`، `pasarguard`، `rebecca`، `openvpn`، `idont`، `ovira` — و آن پنل باید روی همین سرور نصب باشد. هیچ تغییری اعمال نشده است.",
       fix: [
         "مقدار را اصلاح کنید — با حروف کوچک و بدون فاصله — یا روی سروری که فقط یک پنل دارد آن را حذف کنید.",
         "اگر پنل نصب است اما پیدا نمی‌شود، بررسی کنید با نصب‌کنندهٔ رسمی خودش نصب شده باشد (برای Rebecca: نصب باینری نسخهٔ 1.x).",
@@ -3640,4 +3640,575 @@ export const ENTRIES: ErrorEntry[] = [
       fix: ["اگر روزی یکی از آن‌ها را دیدید، با خروجی کامل و فرمانی که اجرا کردید [گزارش دهید](https://github.com/iitzSeriZdev/Row-Template/issues)."],
     },
   },
+  // --- the 1.5.0 panels: ov-panel, IDONT-PANEL and Ovira ------------------------------
+  {
+    group: "openvpn",
+    texts: [
+      "ov-panel's page is in place, but systemctl is not available to restart ${RT_OV_UNIT}; restart it by hand.",
+      "ov-panel's page was restored, but ${RT_OV_UNIT} could not be restarted; restart it by hand.",
+    ],
+    en: {
+      what: "The page was written (or the original was put back), but the installer could not restart `ov-panel.service` — either `systemctl` is not on the PATH, or the restart command failed. Until the service restarts, the running ov-panel keeps serving the previous page from memory.",
+      fix: [
+        "Restart ov-panel yourself: `systemctl restart ov-panel.service`.",
+        "Then run `row-template verify` to check the page is in place.",
+      ],
+    },
+    fa: {
+      tr: "صفحهٔ ov-panel سر جایش است، اما `systemctl` برای ری‌استارت `${RT_OV_UNIT}` در دسترس نیست؛ خودتان ری‌استارتش کنید. / صفحهٔ ov-panel بازگردانده شد، اما `${RT_OV_UNIT}` ری‌استارت نشد؛ خودتان ری‌استارتش کنید.",
+      what: "صفحه نوشته شد (یا نسخهٔ اصلی برگشت)، اما نصب‌کننده نتوانست `ov-panel.service` را ری‌استارت کند — یا `systemctl` روی PATH نیست، یا دستور ری‌استارت شکست خورد. تا وقتی سرویس ری‌استارت نشود، ov-panel در حال اجرا همان صفحهٔ قبلی را که در حافظه دارد سرو می‌کند.",
+      fix: [
+        "خودتان ov-panel را ری‌استارت کنید: `systemctl restart ov-panel.service`.",
+        "سپس `row-template verify` را اجرا کنید تا بررسی شود صفحه سر جایش هست.",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: the page path is not a regular file",
+      "panel openvpn: the panel directory is a symlink",
+      "panel openvpn: refusing a symlinked SOURCE",
+      "panel openvpn: SOURCE is required",
+      "panel openvpn: SOURCE is not a regular file: $src",
+      "panel openvpn: SOURCE is outside $RT_ROOT",
+      "panel openvpn: SOURCE is not an ov-panel page this release can serve",
+    ],
+    en: {
+      what: "Argument and safety checks of the ov-panel adapter: the source page must be a regular file inside the install directory, never a link, and the panel's template path must be a real file inside a real directory. Row-Template's own commands always pass valid arguments, so these should never appear; the operation stops without changing anything.",
+      fix: [
+        "[Report it](https://github.com/iitzSeriZdev/Row-Template/issues) with the full output and the command you ran.",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: مسیر صفحه فایل معمولی نیست / پوشهٔ پنل پیوند نمادین است / منبع (SOURCE) پیوند نمادین است و رد شد / منبع لازم است / منبع فایل معمولی نیست: ‹مسیر› / منبع بیرون از پوشهٔ نصب است / منبع، صفحه‌ای برای ov-panel نیست که این نسخه بتواند ارائه کند",
+      what: "بررسی‌های ورودی و ایمنی آداپتور ov-panel: منبع صفحه باید فایل معمولی داخل پوشهٔ نصب باشد و هرگز پیوند نباشد، و مسیر تمپلیت پنل باید فایل واقعی داخل پوشهٔ واقعی باشد. فرمان‌های خود Row-Template همیشه ورودی معتبر می‌دهند، پس این پیام‌ها نباید هرگز دیده شوند؛ عملیات بدون هیچ تغییری متوقف می‌شود.",
+      fix: [
+        "با خروجی کامل و فرمانی که اجرا کردید [گزارش دهید](https://github.com/iitzSeriZdev/Row-Template/issues).",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: ${PAGE} exists and is not Row-Template's; it was left untouched",
+    ],
+    en: {
+      what: "ov-panel's subscription page exists but was not placed by Row-Template — it is the panel's own original file, or a page someone else wrote. Row-Template never overwrites a page it did not create, so the activation was refused and the file is left untouched. Nothing was changed.",
+      fix: [
+        "If you want Row-Template to serve this panel, remove or rename that page file yourself (`/opt/ov-panel/frontend/templates/subscription.html`), then run the installer (or **5 — Activate**) again.",
+        "If another tool manages this page, leave it as it is and do not install for ov-panel.",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: ‹مسیر› وجود دارد و مال Row-Template نیست؛ دست‌نخورده ماند",
+      what: "صفحهٔ اشتراک ov-panel وجود دارد، اما Row-Template آن را نگذاشته — فایل اصلی خود پنل است یا صفحه‌ای که شخص دیگری نوشته. Row-Template هرگز روی صفحه‌ای که خودش نساخته نمی‌نویسد، پس فعال‌سازی رد شد و فایل دست‌نخورده ماند. هیچ تغییری اعمال نشد.",
+      fix: [
+        "اگر می‌خواهید Row-Template این پنل را سرو کند، خودتان آن فایل صفحه را حذف یا تغییر نام دهید (`/opt/ov-panel/frontend/templates/subscription.html`) و بعد دوباره نصب‌کننده (یا **5 — Activate**) را اجرا کنید.",
+        "اگر ابزار دیگری این صفحه را مدیریت می‌کند، همان‌طور بگذارید بماند و برای ov-panel نصب نکنید.",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: the panel could not be restarted",
+    ],
+    en: {
+      what: "Restarting `ov-panel.service` failed during activation or uninstall. The installer could not confirm the running panel picked up the change, so the operation stops here rather than claiming success.",
+      fix: [
+        "Check the service: `systemctl status ov-panel.service` and `journalctl -u ov-panel.service -n 50`.",
+        "Restart it by hand (`systemctl restart ov-panel.service`), then run `row-template verify`.",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: پنل ری‌استارت نشد",
+      what: "ری‌استارت `ov-panel.service` هنگام فعال‌سازی یا حذف شکست خورد. نصب‌کننده نتوانست تأیید کند پنل در حال اجرا تغییر را برداشته، پس به‌جای ادعای موفقیت، عملیات همین‌جا متوقف می‌شود.",
+      fix: [
+        "سرویس را بررسی کنید: `systemctl status ov-panel.service` و `journalctl -u ov-panel.service -n 50`.",
+        "خودتان ری‌استارتش کنید (`systemctl restart ov-panel.service`) و بعد `row-template verify` را اجرا کنید.",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: unknown verification mode '$mode'",
+    ],
+    en: {
+      what: "The verification mode passed to the ov-panel adapter is neither `static` nor `live`. Row-Template's own commands only pass those two, so this should never appear.",
+      fix: [
+        "[Report it](https://github.com/iitzSeriZdev/Row-Template/issues) with the full output and the command you ran.",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: حالت بررسی '$mode' شناخته نشده است",
+      what: "حالت بررسی‌ای که به آداپتور ov-panel داده شده نه `static` است و نه `live`. فرمان‌های خود Row-Template فقط همین دو را می‌دهند، پس نباید هرگز دیده شود.",
+      fix: [
+        "با خروجی کامل و فرمانی که اجرا کردید [گزارش دهید](https://github.com/iitzSeriZdev/Row-Template/issues).",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: the artifact is missing: $RT_DIST",
+      "panel openvpn: the artifact is not a valid ov-panel page",
+      "panel openvpn: the artifact does not match its recorded checksum",
+      "panel openvpn: the generated page is missing or invalid: $RT_LIVE",
+      "panel openvpn: the placed page differs from the generated one",
+    ],
+    en: {
+      what: "Row-Template's own files for ov-panel are not right: the installed design (`dist/template.html`) is missing, damaged, not built for ov-panel, or does not match its checksum, or the generated page (`sub.html`) is missing or incomplete. Nothing in the panel was changed by this check.",
+      fix: [
+        "Run `row-template update` to reinstall the designs and regenerate the page, then `row-template verify`.",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: فایل صفحه وجود ندارد / صفحهٔ معتبر ov-panel نیست / با چک‌سام ثبت‌شده‌اش نمی‌خواند / صفحهٔ ساخته‌شده وجود ندارد یا نامعتبر است / صفحهٔ گذاشته‌شده با صفحهٔ ساخته‌شده فرق دارد",
+      what: "فایل‌های خود Row-Template برای ov-panel درست نیستند: تمپلیت نصب‌شده (`dist/template.html`) وجود ندارد، خراب است، برای ov-panel ساخته نشده یا با چک‌سامش نمی‌خواند؛ یا صفحهٔ ساخته‌شده (`sub.html`) وجود ندارد یا ناقص است. این بررسی چیزی را در پنل تغییر نداده است.",
+      fix: [
+        "با `row-template update` تمپلیت‌ها را دوباره نصب کنید و صفحه را دوباره بسازید، سپس `row-template verify` را اجرا کنید.",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: the page is not in place: ${PAGE}",
+    ],
+    en: {
+      what: "ov-panel is set up for Row-Template, but the placed page is not where it should be — it was removed or moved from `/opt/ov-panel/frontend/templates/subscription.html`.",
+      fix: [
+        "Re-apply from the manager: `row-template`, then **5 — Activate / Re-apply theme**.",
+        "Or install again with the installer.",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: صفحه سر جایش نیست: ‹مسیر›",
+      what: "ov-panel برای Row-Template تنظیم شده، اما صفحهٔ گذاشته‌شده آنجا که باید نیست — از `/opt/ov-panel/frontend/templates/subscription.html` حذف یا جابه‌جا شده است.",
+      fix: [
+        "از منوی مدیریت دوباره اعمالش کنید: `row-template` و سپس **5 — Activate / Re-apply theme**.",
+        "یا با نصب‌کننده دوباره نصب کنید.",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: malformed selection.state",
+      "panel openvpn: malformed panel meta",
+      "panel openvpn: mechanism is '$mech', expected 'env'",
+      "panel openvpn: malformed files record",
+      "panel openvpn: refusing to restore: the record lists a file this adapter never places: $f",
+      "panel openvpn: the record names no page state",
+      "panel openvpn: malformed page state '$wt'",
+      "panel openvpn: the panel templates directory is missing",
+      "panel openvpn: the record has no original checksum",
+      "panel openvpn: the saved original template is missing: $saved",
+      "panel openvpn: the saved original template does not match its recorded checksum",
+    ],
+    en: {
+      what: "A snapshot of ov-panel's page state is read back before it is restored, and every record in it must be exactly what the adapter wrote. This one is not — it was edited or damaged, or the saved original page is missing or changed — so it is not restored at all rather than half-restored. The panel is left as it is.",
+      fix: [
+        "Do not edit files under `backups.v2/` or the saved original page.",
+        "Check the panel's page yourself (`/opt/ov-panel/frontend/templates/subscription.html`), then run `row-template verify`.",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: رکوردهای عکس فوری نامعتبرند (`selection.state`، اطلاعات پنل، فهرست فایل‌ها، وضعیت صفحه) یا نسخهٔ اصلی ذخیره‌شده پیدا نشد یا با چک‌سامش نمی‌خواند",
+      what: "عکس فوری وضعیت صفحهٔ ov-panel پیش از بازگردانی دوباره خوانده می‌شود و هر رکورد آن باید دقیقاً همان باشد که آداپتور نوشته است. این یکی نیست — ویرایش یا خراب شده، یا صفحهٔ اصلی ذخیره‌شده گم شده یا تغییر کرده — پس به‌جای بازگردانی نیمه‌کاره، اصلاً بازگردانده نمی‌شود. پنل همان‌طور که هست می‌ماند.",
+      fix: [
+        "فایل‌های زیر `backups.v2/` یا صفحهٔ اصلی ذخیره‌شده را ویرایش نکنید.",
+        "صفحهٔ پنل را خودتان بررسی کنید (`/opt/ov-panel/frontend/templates/subscription.html`) و `row-template verify` را اجرا کنید.",
+      ],
+    },
+  },
+  {
+    group: "openvpn",
+    texts: [
+      "panel openvpn: ${PAGE} was changed after activation; refusing to overwrite it during rollback",
+      "panel openvpn: ${PAGE} is not Row-Template's; refusing to remove it during rollback",
+      "panel openvpn: after restoring, the page is not the recorded original",
+      "panel openvpn: the page was Row-Template's before the change and is not now",
+    ],
+    en: {
+      what: "After activation, the page at `/opt/ov-panel/frontend/templates/subscription.html` was edited or replaced — it is no longer byte-for-byte the page Row-Template placed. Rollback and uninstall will not overwrite a page someone changed by hand; they refuse and leave it as it is. The last two messages mean the restore did not bring back the recorded original; the panel is left as it was.",
+      fix: [
+        "If you edited the page on purpose, keep your version and do not roll back.",
+        "If you want the original page back, remove the edited file yourself and restore from a backup (`row-template rollback`).",
+      ],
+    },
+    fa: {
+      tr: "پنل openvpn: ‹مسیر› پس از فعال‌سازی تغییر کرده؛ هنگام بازگردانی روی آن نوشته نمی‌شود / ‹مسیر› مال Row-Template نیست؛ هنگام بازگردانی حذف نمی‌شود / پس از بازگردانی، صفحه همان نسخهٔ اصلی ثبت‌شده نیست / صفحه پیش از تغییر مال Row-Template بود و حالا نیست",
+      what: "پس از فعال‌سازی، صفحه در `/opt/ov-panel/frontend/templates/subscription.html` ویرایش یا جایگزین شده — دیگر بایت‌به‌بایت همان صفحه‌ای نیست که Row-Template گذاشته بود. بازگردانی و حذف روی صفحه‌ای که کسی دستی تغییر داده نمی‌نویسند؛ رد می‌کنند و همان‌طور می‌گذارند بماند. دو پیام آخر یعنی بازگردانی نسخهٔ اصلی ثبت‌شده را برنگرداند؛ پنل همان‌طور که بود می‌ماند.",
+      fix: [
+        "اگر عمداً صفحه را ویرایش کرده‌اید، نسخهٔ خودتان را نگه دارید و بازگردانی نکنید.",
+        "اگر صفحهٔ اصلی را می‌خواهید، فایل ویرایش‌شده را خودتان حذف کنید و از پشتیبان بازگردانید (`row-template rollback`).",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: .env is missing or a symlink: $env",
+      "panel idont: the Row-Template block in $env is damaged; fix or remove it by hand",
+      "panel idont: the Row-Template block in .env is damaged",
+      "panel idont: the Row-Template block in .env is damaged; fix or remove it by hand",
+    ],
+    en: {
+      what: "IDONT-PANEL keeps its settings in `/opt/idontpanel/.env`. That file is missing or a symlink, or the `# >>> row-template … >>>` block Row-Template wrote into it is damaged (its start or end marker is missing, or the markers are out of order). Row-Template will not guess at a half-written block — it stops and leaves the file as it is. Nothing was changed.",
+      fix: [
+        "Open `/opt/idontpanel/.env` and look at the block between `# >>> row-template (managed by Row-Template; do not edit) >>>` and `# <<< row-template <<<`.",
+        "If the block is damaged, remove those lines by hand (or restore `.env` from a backup), then run the installer again.",
+        "If the file itself is a symlink, point Row-Template at a real file: install IDONT-PANEL with its official compose layout.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: `.env` وجود ندارد یا پیوند نمادین است: ‹مسیر› / بلوک Row-Template در `$env` خراب است؛ دستی درستش کنید یا حذفش کنید / بلوک Row-Template در `.env` خراب است / بلوک Row-Template در `.env` خراب است؛ دستی درستش کنید یا حذفش کنید",
+      what: "IDONT-PANEL تنظیماتش را در `/opt/idontpanel/.env` نگه می‌دارد. آن فایل وجود ندارد یا پیوند نمادین است، یا بلوک `# >>> row-template … >>>` که Row-Template در آن نوشته خراب است (نشانهٔ شروع یا پایانش نیست، یا نشانه‌ها جابه‌جا هستند). Row-Template دربارهٔ بلوک نیمه‌نوشته حدس نمی‌زند — متوقف می‌شود و فایل را همان‌طور می‌گذارد می‌ماند. هیچ تغییری اعمال نشد.",
+      fix: [
+        "فایل `/opt/idontpanel/.env` را باز کنید و بلوک بین `# >>> row-template (managed by Row-Template; do not edit) >>>` و `# <<< row-template <<<` را ببینید.",
+        "اگر بلوک خراب است، آن خطوط را دستی حذف کنید (یا `.env` را از پشتیبان برگردانید) و نصب‌کننده را دوباره اجرا کنید.",
+        "اگر خود فایل پیوند نمادین است، Row-Template را به فایل واقعی اشاره دهید: IDONT-PANEL را با چیدمان رسمی compose نصب کنید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: CUSTOM_TEMPLATES_DIRECTORY is not a plain absolute path",
+      "panel idont: CUSTOM_TEMPLATES_DIRECTORY is not a plain absolute path: $root",
+      "panel idont: $root is outside $RT_ID_DATA_DIR, the directory the container shares with the host",
+    ],
+    en: {
+      what: "IDONT-PANEL runs in Docker and reads the templates directory from inside the container. `CUSTOM_TEMPLATES_DIRECTORY` must be a plain absolute container path (no `..`, no glob characters, no quotes), and in the compose layout it must point inside `/var/lib/idontpanel` — the only folder the container shares with the host. Anything else would be a page the panel cannot see. Nothing was changed.",
+      fix: [
+        "Set `CUSTOM_TEMPLATES_DIRECTORY` under the data folder the container mounts, for example `/var/lib/idontpanel/templates`.",
+        "Update it in the panel's docker-compose `.env` (and its `docker-compose.yml` volume), then run the installer again.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: `CUSTOM_TEMPLATES_DIRECTORY` مسیر مطلقِ ساده نیست / `CUSTOM_TEMPLATES_DIRECTORY` مسیر مطلقِ ساده نیست: ‹مسیر› / ‹مسیر› بیرون از `$RT_ID_DATA_DIR` است، پوشه‌ای که کانتینر با میزبان به اشتراک می‌گذارد",
+      what: "IDONT-PANEL در Docker اجرا می‌شود و پوشهٔ تمپلیت‌ها را از داخل کانتینر می‌خواند. `CUSTOM_TEMPLATES_DIRECTORY` باید مسیر مطلقِ سادهٔ کانتینر باشد (بدون `..`، بدون کاراکترهای glob، بدون کوتیشن) و در چیدمان compose باید به داخل `/var/lib/idontpanel` اشاره کند — تنها پوشه‌ای که کانتینر با میزبان به اشتراک می‌گذارد. هر چیز دیگر به صفحه‌ای می‌رسد که پنل نمی‌بیند. هیچ تغییری اعمال نشد.",
+      fix: [
+        "مقدار `CUSTOM_TEMPLATES_DIRECTORY` را زیر پوشهٔ داده‌ای تنظیم کنید که کانتینر مانت می‌کند، مثلاً `/var/lib/idontpanel/templates`.",
+        "آن را در `.env` شده به docker-compose پنل (و والیوم `docker-compose.yml`) تغییر دهید و نصب‌کننده را دوباره اجرا کنید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: $n admin(s) set their own subscription page (sub_template); their users keep that page.",
+    ],
+    en: {
+      what: "In IDONT-PANEL (a PasarGuard fork) an admin can have their own subscription template, which wins over the panel-wide setting Row-Template uses. The users of those admins keep seeing that page. This is your panel's configuration, so Row-Template reports it and changes nothing.",
+      fix: [
+        "If those users should see Row-Template too, clear the admin's subscription template in the panel's admin settings.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: ‹n› ادمین صفحهٔ اشتراک خودشان را تنظیم کرده‌اند (`sub_template`)؛ کاربرانشان همان صفحه را می‌بینند.",
+      what: "در IDONT-PANEL (یک فورک PasarGuard) هر ادمین می‌تواند تمپلیت اشتراک خودش را داشته باشد که بر تنظیم کلی پنل — همان که Row-Template استفاده می‌کند — مقدم است. کاربرانِ آن ادمین‌ها همچنان همان صفحه را می‌بینند. این پیکربندی پنل خودتان است، پس Row-Template فقط گزارشش می‌دهد و چیزی را تغییر نمی‌دهد.",
+      fix: [
+        "اگر آن کاربران هم باید Row-Template را ببینند، تمپلیت اشتراک آن ادمین را در تنظیمات ادمین پنل پاک کنید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: $k admin(s) chose a catalogue template (subscription_template_key); it overrides the .env selection for their users.",
+    ],
+    en: {
+      what: "In IDONT-PANEL an admin can pick a template from the panel's own catalogue (`subscription_template_key`). That choice overrides the `SUBSCRIPTION_PAGE_TEMPLATE` value Row-Template sets in `.env` for that admin's users. Row-Template reports it and changes nothing in your database.",
+      fix: [
+        "If those users should see Row-Template, set the admin's template choice to none (or to the Row-Template page) in the panel's admin settings.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: ‹k› ادمین یک تمپلیت از کاتالوگ انتخاب کرده‌اند (`subscription_template_key`)؛ انتخاب `.env` را برای کاربرانشان بازنویسی می‌کند.",
+      what: "در IDONT-PANEL هر ادمین می‌تواند تمپلیتی از کاتالوگ خود پنل انتخاب کند (`subscription_template_key`). این انتخاب مقدار `SUBSCRIPTION_PAGE_TEMPLATE` را که Row-Template در `.env` تنظیم می‌کند برای کاربران آن ادمین بازنویسی می‌کند. Row-Template فقط گزارشش می‌دهد و چیزی در پایگاه‌دادهٔ شما تغییر نمی‌دهد.",
+      fix: [
+        "اگر آن کاربران باید Row-Template را ببینند، انتخاب تمپلیت آن ادمین را در تنظیمات ادمین پنل به «هیچ» (یا به صفحهٔ Row-Template) تغییر دهید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: the panel's 'disable subscription template' setting is on, so browsers get the raw subscription instead of any page.",
+    ],
+    en: {
+      what: "IDONT-PANEL's **disable subscription template** setting is on, so the panel sends browsers the subscription itself rather than any page — Row-Template's included. Row-Template reports it and changes nothing.",
+      fix: [
+        "Turn the setting off in the panel's subscription settings if subscribers should see the page.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: تنظیم 'disable subscription template' پنل روشن است، پس مرورگرها به‌جای هر صفحه‌ای خود اشتراک خام را دریافت می‌کنند.",
+      what: "تنظیم **disable subscription template** در IDONT-PANEL روشن است، پس پنل به‌جای هر صفحه‌ای — از جمله صفحهٔ Row-Template — خود اشتراک را برای مرورگرها می‌فرستد. Row-Template فقط گزارشش می‌دهد و چیزی را تغییر نمی‌دهد.",
+      fix: [
+        "اگر مشترکان باید صفحه را ببینند، این تنظیم را در تنظیمات اشتراک پنل خاموش کنید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: the templates directory is a symlink: $root",
+      "panel idont: $dir is a symlink",
+      "panel idont: $dest exists and is not Row-Template's; it was left untouched",
+    ],
+    en: {
+      what: "The page cannot be placed safely: the templates directory or a folder on the way to it is a symlink, or the page file already exists and was not written by Row-Template (it is the panel's own original or someone else's page). Row-Template never writes through a symlink and never overwrites a page it did not create, so it stopped and left everything as it was.",
+      fix: [
+        "If the page file is not Row-Template's, remove or rename it yourself in `/var/lib/idontpanel/templates/row-template/index.html`, then try again.",
+        "If the templates directory is a symlink, point `CUSTOM_TEMPLATES_DIRECTORY` at the real directory.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: پوشهٔ تمپلیت‌ها پیوند نمادین است: ‹مسیر› / ‹مسیر› پیوند نمادین است / ‹مسیر› وجود دارد و مال Row-Template نیست؛ دست‌نخورده ماند",
+      what: "صفحه را نمی‌شود امن گذاشت: پوشهٔ تمپلیت‌ها یا پوشه‌ای در مسیرش پیوند نمادین است، یا فایل صفحه از قبل وجود دارد و نوشتهٔ Row-Template نیست (فایل اصلی خود پنل یا صفحهٔ دیگران است). Row-Template هرگز از میان پیوند نمی‌نویسد و روی صفحه‌ای که نساخته نمی‌نویسد، پس متوقف شد و همه‌چیز را همان‌طور گذاشت.",
+      fix: [
+        "اگر فایل صفحه مال Row-Template نیست، خودتان در `/var/lib/idontpanel/templates/row-template/index.html` حذف یا تغییر نامش دهید و دوباره تلاش کنید.",
+        "اگر پوشهٔ تمپلیت‌ها پیوند نمادین است، `CUSTOM_TEMPLATES_DIRECTORY` را به پوشهٔ واقعی اشاره دهید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: SOURCE is required",
+      "panel idont: refusing a symlinked SOURCE",
+      "panel idont: SOURCE is not a regular file: $src",
+      "panel idont: SOURCE is outside $RT_ROOT",
+      "panel idont: SOURCE is not an IDONT PANEL page this release can serve",
+      "panel idont: unknown verification mode '$mode'",
+    ],
+    en: {
+      what: "Argument and safety checks of the IDONT-PANEL adapter: the source page must be a regular file inside the install directory, never a link, and a page built for IDONT-PANEL. Row-Template's own commands always pass valid arguments, so these should never appear; the operation stops without changing anything.",
+      fix: [
+        "[Report it](https://github.com/iitzSeriZdev/Row-Template/issues) with the full output and the command you ran.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: منبع (SOURCE) لازم است / منبع پیوند نمادین است و رد شد / منبع فایل معمولی نیست: ‹مسیر› / منبع بیرون از پوشهٔ نصب است / منبع، صفحه‌ای برای IDONT PANEL نیست که این نسخه بتواند ارائه کند / حالت بررسی '$mode' شناخته نشده است",
+      what: "بررسی‌های ورودی و ایمنی آداپتور IDONT-PANEL: منبع صفحه باید فایل معمولی داخل پوشهٔ نصب باشد و هرگز پیوند نباشد، و صفحه‌ای ساخته‌شده برای IDONT-PANEL باشد. فرمان‌های خود Row-Template همیشه ورودی معتبر می‌دهند، پس این پیام‌ها نباید هرگز دیده شوند؛ عملیات بدون هیچ تغییری متوقف می‌شود.",
+      fix: [
+        "با خروجی کامل و فرمانی که اجرا کردید [گزارش دهید](https://github.com/iitzSeriZdev/Row-Template/issues).",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: the panel could not be restarted",
+    ],
+    en: {
+      what: "Recreating the IDONT-PANEL container (through docker compose) failed during activation or uninstall. The installer could not confirm the running panel picked up the change, so the operation stops here rather than claiming success.",
+      fix: [
+        "Check the container: `docker compose -f /opt/idontpanel/docker-compose.yml ps` and `docker compose -f /opt/idontpanel/docker-compose.yml logs --tail 50`.",
+        "Bring it up by hand (`docker compose -f /opt/idontpanel/docker-compose.yml up -d`), then run `row-template verify`.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: پنل ری‌استارت نشد",
+      what: "ساختن دوبارهٔ کانتینر IDONT-PANEL (از طریق docker compose) هنگام فعال‌سازی یا حذف شکست خورد. نصب‌کننده نتوانست تأیید کند پنل در حال اجرا تغییر را برداشته، پس به‌جای ادعای موفقیت، عملیات همین‌جا متوقف می‌شود.",
+      fix: [
+        "کانتینر را بررسی کنید: `docker compose -f /opt/idontpanel/docker-compose.yml ps` و `docker compose -f /opt/idontpanel/docker-compose.yml logs --tail 50`.",
+        "خودتان بالا بیاوریدش (`docker compose -f /opt/idontpanel/docker-compose.yml up -d`) و بعد `row-template verify` را اجرا کنید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: the running panel does not use the Row-Template page yet (restart it)",
+      "panel idont: the running panel cannot see $root/$RT_ID_PAGE",
+    ],
+    en: {
+      what: "The live check asks the running IDONT-PANEL container which page it uses and whether it can see the page file. Either the container still has the old `.env` — it has not been recreated since `.env` changed — or the page is not visible inside the container, which means the templates directory is not in the folder the container shares with the host.",
+      fix: [
+        "Recreate the container: `docker compose -f /opt/idontpanel/docker-compose.yml up -d`, then run `row-template verify` again.",
+        "If the page is still not visible, check that your `CUSTOM_TEMPLATES_DIRECTORY` is under `/var/lib/idontpanel`.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: پنلِ در حال اجرا هنوز از صفحهٔ Row-Template استفاده نمی‌کند (ری‌استارتش کنید) / پنل idont: پنلِ در حال اجرا ‹مسیر›/`row-template/index.html` را نمی‌بیند",
+      what: "بررسی زنده از کانتینر در حال اجرای IDONT-PANEL می‌پرسد از کدام صفحه استفاده می‌کند و آیا فایل صفحه را می‌بیند. یا کانتینر هنوز `.env` قبلی را دارد — از زمان تغییر `.env` دوباره ساخته نشده — یا صفحه داخل کانتینر دیده نمی‌شود؛ یعنی پوشهٔ تمپلیت‌ها در پوشه‌ای نیست که کانتینر با میزبان به اشتراک می‌گذارد.",
+      fix: [
+        "کانتینر را دوباره بسازید: `docker compose -f /opt/idontpanel/docker-compose.yml up -d`، سپس `row-template verify` را دوباره اجرا کنید.",
+        "اگر صفحه هنوز دیده نمی‌شود، بررسی کنید `CUSTOM_TEMPLATES_DIRECTORY` شما زیر `/var/lib/idontpanel` باشد.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: the artifact is missing: $RT_DIST",
+      "panel idont: the artifact is not a valid IDONT PANEL page",
+      "panel idont: the artifact does not match its recorded checksum",
+      "panel idont: the generated page is missing or invalid: $RT_LIVE",
+      "panel idont: the page is not in place: $dest",
+      "panel idont: the placed page differs from the generated one",
+      "panel idont: .env does not select the Row-Template page",
+    ],
+    en: {
+      what: "Row-Template's pieces for IDONT-PANEL no longer agree: the installed design (`dist/template.html`) is missing, damaged, not built for IDONT-PANEL or does not match its checksum; the generated page (`sub.html`) is missing; the page is not in `DATA_DIR/templates/row-template/index.html` or differs from the generated one; or `.env` no longer selects it (the block was removed, or a later line of your own sets `SUBSCRIPTION_PAGE_TEMPLATE` again).",
+      fix: [
+        "Run `row-template update` to reinstall the designs and regenerate the page, then `row-template verify`.",
+        "If `.env` no longer selects the page, re-apply from the manager: `row-template`, then **5 — Activate / Re-apply theme**.",
+        "If you set `SUBSCRIPTION_PAGE_TEMPLATE` yourself below the Row-Template block, remove your line — the last assignment in `.env` wins.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: فایل صفحه وجود ندارد / صفحهٔ معتبر IDONT PANEL نیست / با چک‌سام ثبت‌شده‌اش نمی‌خواند / صفحهٔ ساخته‌شده وجود ندارد یا نامعتبر است / صفحه سر جایش نیست: ‹مسیر› / صفحهٔ گذاشته‌شده با صفحهٔ ساخته‌شده فرق دارد / `.env` صفحهٔ Row-Template را انتخاب نمی‌کند",
+      what: "اجزای Row-Template برای IDONT-PANEL دیگر با هم نمی‌خوانند: تمپلیت نصب‌شده (`dist/template.html`) وجود ندارد، خراب است، برای IDONT-PANEL ساخته نشده یا با چک‌سامش نمی‌خواند؛ صفحهٔ ساخته‌شده (`sub.html`) نیست؛ صفحه در `DATA_DIR/templates/row-template/index.html` نیست یا با ساخته‌شده فرق دارد؛ یا `.env` دیگر آن را انتخاب نمی‌کند (بلوک حذف شده، یا خطی از خودتان پایین‌تر دوباره `SUBSCRIPTION_PAGE_TEMPLATE` را تنظیم می‌کند).",
+      fix: [
+        "با `row-template update` تمپلیت‌ها را دوباره نصب کنید و صفحه را دوباره بسازید، سپس `row-template verify` را اجرا کنید.",
+        "اگر `.env` دیگر صفحه را انتخاب نمی‌کند، از منوی مدیریت دوباره اعمالش کنید: `row-template` و سپس **5 — Activate / Re-apply theme**.",
+        "اگر خودتان `SUBSCRIPTION_PAGE_TEMPLATE` را زیر بلوک Row-Template تنظیم کرده‌اید، خط خودتان را حذف کنید — آخرین مقداردهی در `.env` اعمال می‌شود.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: $dest is not Row-Template's; left in place",
+    ],
+    en: {
+      what: "While removing its page, Row-Template found a file at its page's path that it did not create, and left it where it is.",
+      fix: [
+        "Nothing to fix. Delete the file yourself if you do not need it.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: ‹مسیر› مال Row-Template نیست؛ سر جایش ماند",
+      what: "Row-Template هنگام حذف صفحه‌اش، در مسیر صفحه فایلی پیدا کرد که خودش نساخته بود و آن را سر جایش گذاشت.",
+      fix: [
+        "کاری لازم نیست. اگر به آن فایل نیازی ندارید، خودتان حذفش کنید.",
+      ],
+    },
+  },
+  {
+    group: "idont",
+    texts: [
+      "panel idont: malformed selection.state",
+      "panel idont: malformed panel meta",
+      "panel idont: mechanism is '$mech', expected 'env'",
+      "panel idont: malformed files record",
+      "panel idont: refusing to restore: the record lists a file this adapter never places: $f",
+      "panel idont: malformed block record",
+      "panel idont: malformed root record",
+      "panel idont: malformed dir record",
+      "panel idont: after restoring, the Row-Template block is '$now_block', expected '$block'",
+      "panel idont: after restoring, the block's directory is not the recorded value",
+      "panel idont: after restoring, $RT_ID_KEY_PAGE is set, but the record says it was unset",
+      "panel idont: after restoring, $RT_ID_KEY_PAGE is not the recorded value",
+    ],
+    en: {
+      what: "A snapshot of IDONT-PANEL's `.env` state is read back before it is restored, and every record in it must be exactly what the adapter wrote. This one is not — it was edited or damaged, or comes from something other than Row-Template — so it is not restored at all rather than half-restored. The panel is left as it is.",
+      fix: [
+        "Do not edit files under `backups.v2/`.",
+        "Check the panel's selection yourself (the `row-template` block in `/opt/idontpanel/.env`), then run `row-template verify`.",
+      ],
+    },
+    fa: {
+      tr: "پنل idont: رکوردهای عکس فوری نامعتبرند (`selection.state`، اطلاعات پنل، فهرست فایل‌ها، بلوک، ریشه یا پوشه)، یا پس از بازگردانی بلوک `.env` یا مقدار `SUBSCRIPTION_PAGE_TEMPLATE` با مقدار ثبت‌شده نمی‌خواند",
+      what: "عکس فوری وضعیت `.env` در IDONT-PANEL پیش از بازگردانی دوباره خوانده می‌شود و هر رکورد آن باید دقیقاً همان باشد که آداپتور نوشته است. این یکی نیست — ویرایش یا خراب شده، یا از جایی غیر از Row-Template آمده — پس به‌جای بازگردانی نیمه‌کاره، اصلاً بازگردانده نمی‌شود. پنل همان‌طور که هست می‌ماند.",
+      fix: [
+        "فایل‌های زیر `backups.v2/` را ویرایش نکنید.",
+        "انتخاب پنل را خودتان بررسی کنید (بلوک `row-template` در `/opt/idontpanel/.env`) و `row-template verify` را اجرا کنید.",
+      ],
+    },
+  },
+  {
+    group: "ovira",
+    texts: [
+      "panel ovira: Row-Template cannot install a page on Ovira (its subscription page is built into the panel and cannot be replaced)",
+      "panel ovira: Row-Template cannot install a page on Ovira; its subscription page is built into the binary and themed only through Ovira's own settings",
+    ],
+    en: {
+      what: "Ovira compiles its subscription page into the binary; there is no template file to replace. Row-Template detects Ovira so it can tell you this, but it cannot install, verify, back up or uninstall a page there. Nothing was changed.",
+      fix: [
+        "Use Ovira's own dashboard to style the subscription page: **Settings → Subscription page** (theme, accent, brand name, support link).",
+        "To use Row-Template, run it on a panel that serves an editable page: 3X-UI, PasarGuard, Rebecca, ov-panel or IDONT-PANEL.",
+      ],
+    },
+    fa: {
+      tr: "پنل ovira: Row-Template نمی‌تواند روی Ovira صفحه نصب کند (صفحهٔ اشتراکش داخل خود پنل ساخته شده و قابل جایگزینی نیست) / صفحهٔ اشتراکش داخل باینری است و فقط از تنظیمات خود Ovira ظاهر می‌شود",
+      what: "Ovira صفحهٔ اشتراکش را داخل باینری کامپایل کرده؛ فایل تمپلیتی برای جایگزینی وجود ندارد. Row-Template Ovira را شناسایی می‌کند تا همین را به شما بگوید، اما نمی‌تواند آنجا صفحه نصب، بررسی، پشتیبان‌گیری یا حذف کند. هیچ تغییری اعمال نشد.",
+      fix: [
+        "برای ظاهر صفحهٔ اشتراک از داشبورد خود Ovira استفاده کنید: **Settings → Subscription page** (تم، رنگ تاکیدی، نام برند، لینک پشتیبانی).",
+        "برای استفاده از Row-Template، آن را روی پنلی اجرا کنید که صفحهٔ قابل ویرایش دارد: 3X-UI، PasarGuard، Rebecca، ov-panel یا IDONT-PANEL.",
+      ],
+    },
+  },
+  {
+    group: "ovira",
+    texts: [
+      "Ovira detected, but Row-Template cannot install a subscription page on Ovira.",
+      "Ovira's subscription page is built into the panel; set its look in Ovira's own dashboard (Settings -> Subscription page: theme, accent, brand name, support link). Nothing was changed.",
+    ],
+    en: {
+      what: "Ovira was detected on this server, but its subscription page is compiled into the panel binary and cannot be replaced with a Row-Template design. The installer stopped before changing anything.",
+      fix: [
+        "Use Ovira's own dashboard to style the subscription page: **Settings → Subscription page**.",
+        "To use Row-Template, install it on a server running 3X-UI, PasarGuard, Rebecca, ov-panel or IDONT-PANEL.",
+      ],
+    },
+    fa: {
+      tr: "Ovira پیدا شد، اما Row-Template نمی‌تواند روی Ovira صفحهٔ اشتراک نصب کند.",
+      what: "Ovira روی این سرور پیدا شد، اما صفحهٔ اشتراکش داخل باینری پنل کامپایل شده و با طراحی Row-Template قابل جایگزینی نیست. نصب‌کننده پیش از هر تغییری متوقف شد.",
+      fix: [
+        "برای ظاهر صفحهٔ اشتراک از داشبورد خود Ovira استفاده کنید: **Settings → Subscription page**.",
+        "برای استفاده از Row-Template، آن را روی سروری با 3X-UI، PasarGuard، Rebecca، ov-panel یا IDONT-PANEL نصب کنید.",
+      ],
+    },
+  },
+  {
+    group: "panel",
+    texts: [
+      "panel registry: the openvpn adapter exists but could not be loaded",
+      "panel registry: the idont adapter exists but could not be loaded",
+      "panel registry: the ovira adapter exists but could not be loaded",
+    ],
+    en: {
+      what: "The install is damaged: a panel adapter file exists under `installer/panels/` but could not be sourced (missing or unreadable). Row-Template will not guess at a half-loaded adapter. Nothing was changed.",
+      fix: [
+        "Run `row-template update` to reinstall the installer's panel components, then run the command again.",
+        "If it keeps failing, [report it](https://github.com/iitzSeriZdev/Row-Template/issues) with the full output.",
+      ],
+    },
+    fa: {
+      tr: "رجیستری پنل: آداپتور openvpn / idont / ovira وجود دارد اما بارگذاری نشد",
+      what: "نصب خراب است: فایل آداپتور پنل زیر `installer/panels/` وجود دارد اما خوانده نشد (نیست یا قابل خواندن نیست). Row-Template دربارهٔ آداپتور نیمه‌بارگذاری‌شده حدس نمی‌زند. هیچ تغییری اعمال نشد.",
+      fix: [
+        "با `row-template update` اجزای پنل نصب‌کننده را دوباره نصب کنید و فرمان را دوباره اجرا کنید.",
+        "اگر باز شکست خورد، با خروجی کامل [گزارش دهید](https://github.com/iitzSeriZdev/Row-Template/issues).",
+      ],
+    },
+  },
+  {
+    group: "host",
+    texts: [
+      "generated template could not be scanned",
+    ],
+    en: {
+      what: "The generated page could not be read back for Row-Template's structural check (a required template hook is missing, or the file could not be opened). Row-Template refuses to install a page it could not validate. Nothing was changed.",
+      fix: [
+        "Run the command again; if it fails the same way, run `row-template update` and [report it](https://github.com/iitzSeriZdev/Row-Template/issues).",
+      ],
+    },
+    fa: {
+      tr: "تمپلیت ساخته‌شده اسکن نشد",
+      what: "صفحهٔ ساخته‌شده برای بررسی ساختاری Row-Template دوباره خوانده نشد (یکی از قلاب‌های لازم تمپلیت نیست، یا فایل باز نشد). Row-Template صفحه‌ای را که نتواند اعتبارسنجی کند نصب نمی‌کند. هیچ تغییری اعمال نشد.",
+      fix: [
+        "فرمان را دوباره اجرا کنید؛ اگر باز هم همان‌طور شکست خورد، `row-template update` را اجرا کنید و [گزارش دهید](https://github.com/iitzSeriZdev/Row-Template/issues).",
+      ],
+    },
+  },
+
 ];

@@ -1,6 +1,6 @@
 ---
 title: Uninstalling
-description: Remove Row-Template and return the panel to the page it had before — on 3X-UI, PasarGuard and Rebecca — what is removed, what is never touched, and how to clean up by hand.
+description: Remove Row-Template and return the panel to the page it had before — on 3X-UI, PasarGuard, Rebecca, ov-panel and IDONT-PANEL — what is removed, what is never touched, and how to clean up by hand.
 ---
 
 ```bash
@@ -27,7 +27,7 @@ The manager's **7 — Uninstall** does the same.
 
 ### Returns the panel to the page it had — only what Row-Template set
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 When `sqlite3` can read the panel's `subThemeDir`:
@@ -52,9 +52,19 @@ The Row-Template block is removed from `/opt/pasarguard/.env`, which returns to 
 Rebecca's two subscription settings are put back exactly as they were before Row-Template — using the snapshot taken at activation — and the page Row-Template placed is removed. If you have chosen another page in the dashboard since, the settings are left alone. With MySQL/MariaDB, or without `sqlite3`, the settings cannot be written, so you are told to switch the page back yourself (to `subscription/index.html`, Rebecca's own page, or your own).
 
 </Tab>
+<Tab>
+
+The original `/opt/ov-panel/frontend/templates/subscription.html` that Row-Template saved at `/etc/row-template/saved/ov-panel-subscription.html` is put back, and a running `ov-panel.service` is restarted once. This only happens while `subscription.html` is still Row-Template's page and the saved copy still matches the SHA-256 recorded at activation; if the page was changed since (an ov-panel update, or your own edit), Row-Template leaves it alone and tells you where the saved copy is.
+
+</Tab>
+<Tab>
+
+The Row-Template block is removed from `/opt/idontpanel/.env`, which returns to its exact previous bytes; the page Row-Template placed is removed (a file at that path that Row-Template did not create is left alone); and a running panel is restarted once (`docker compose up -d`), so it goes back to the page it had.
+
+</Tab>
 </Tabs>
 
-On PasarGuard and Rebecca the panel is reverted **first**: if that fails, uninstall stops before removing anything, and both the panel and Row-Template stay exactly as they were.
+On PasarGuard, Rebecca, ov-panel and IDONT-PANEL the panel is reverted **first**: if that fails, uninstall stops before removing anything, and both the panel and Row-Template stay exactly as they were.
 
 ### Removes Row-Template's files
 
@@ -66,7 +76,7 @@ The install directory is deleted — the page, every design, your branding in `c
 
 </Steps>
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```text
@@ -94,11 +104,29 @@ The install directory is deleted — the page, every design, your branding in `c
 ```
 
 </Tab>
+<Tab>
+
+```text
+  ok   ov-panel is back on the subscription page it had before Row-Template.
+  ok   Removed Row-Template files from /etc/row-template.
+  ov-panel's users, nodes and OpenVPN configs were left untouched.
+```
+
+</Tab>
+<Tab>
+
+```text
+  ok   IDONT PANEL is back on the subscription page it had before Row-Template.
+  ok   Removed Row-Template files from /etc/row-template.
+  IDONT PANEL's users, nodes, settings and database were left untouched.
+```
+
+</Tab>
 </Tabs>
 
 ## What is never touched
 
-The panel itself and its data: on 3X-UI its database (apart from clearing `subThemeDir` as above), inbounds, clients and certificates; on PasarGuard and Rebecca their users, nodes, hosts, settings and databases (apart from the page selection Row-Template set, as above).
+The panel itself and its data: on 3X-UI its database (apart from clearing `subThemeDir` as above), inbounds, clients and certificates; on PasarGuard, Rebecca and IDONT-PANEL their users, nodes, hosts, settings and databases (apart from the page selection Row-Template set, as above); on ov-panel its users, nodes, settings and OpenVPN configs (Row-Template replaced only the one subscription template, and put the original back).
 
 ## If uninstall cannot run
 
@@ -108,7 +136,7 @@ If the `row-template` command is missing or broken, remove Row-Template by hand.
 
 ### Revert the panel
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 In the panel, open **Panel Settings → Subscription**, empty **Sub Theme Directory**, save, and restart the panel.
@@ -124,11 +152,21 @@ Delete the block from `# >>> row-template` to `# <<< row-template <<<` in `/opt/
 In the Rebecca dashboard open **Settings → Subscription → Templates** and set **Subscription page template** back to `subscription/index.html` (or your own page).
 
 </Tab>
+<Tab>
+
+Put the original back: `cp /etc/row-template/saved/ov-panel-subscription.html /opt/ov-panel/frontend/templates/subscription.html` — unless `subscription.html` was changed after Row-Template replaced it, in which case leave it and use the panel's updated template — then `systemctl restart ov-panel.service`.
+
+</Tab>
+<Tab>
+
+Delete the block from `# >>> row-template` to `# <<< row-template <<<` in `/opt/idontpanel/.env`, then recreate the panel: `docker compose -f /opt/idontpanel/docker-compose.yml up -d`.
+
+</Tab>
 </Tabs>
 
 ### Delete the files
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```bash
@@ -155,6 +193,24 @@ rm -f /usr/local/bin/row-template
 ```
 
 If Rebecca uses its own custom templates directory, delete the `row-template` folder there instead.
+
+</Tab>
+<Tab>
+
+```bash
+rm -rf /etc/row-template   # includes saved/ — put the original back first (above)
+rm -f /usr/local/bin/row-template
+```
+
+</Tab>
+<Tab>
+
+```bash
+rm -rf /etc/row-template /var/lib/idontpanel/templates/row-template
+rm -f /usr/local/bin/row-template
+```
+
+If the panel uses its own `CUSTOM_TEMPLATES_DIRECTORY`, delete the `row-template` folder there instead.
 
 </Tab>
 </Tabs>

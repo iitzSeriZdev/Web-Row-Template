@@ -1397,8 +1397,8 @@ window.__row = {
   data-download-byte="34359738368"
   data-upload-byte="6871947674"
   data-total-byte="107374182400"
-  data-expire="1794517496"
-  data-last-online="1790629406359"
+  data-expire="1802019902"
+  data-last-online="1798131812150"
   data-sub-url="https://sub.example.com/sub/e3b0c44298fc1c14"
   data-sub-json-url="https://sub.example.com/json/e3b0c44298fc1c14"
   data-sub-clash-url="https://sub.example.com/clash/e3b0c44298fc1c14"
@@ -2371,7 +2371,7 @@ function readDocument(doc) {
   };
 }
 
-const PANELS = ['pasarguard', 'rebecca'];
+const PANELS = ['pasarguard', 'rebecca', 'idont', 'openvpn'];
 
 function readPanel(doc) {
   const el = doc.getElementById('panel-data');
@@ -3403,7 +3403,10 @@ function infoUrl(panel, pathname) {
   return panel ? path.replace(/\/+$/, '') + '/info' : path + '?format=info';
 }
 
+const NO_POLL = ['openvpn'];
+
 const STATUSES = ['active', 'disabled', 'limited', 'expired', 'on_hold'];
+const HOLDS_DURATION = ['pasarguard', 'idont'];
 const ONLINE_WINDOW = 120000;
 const HOLD_UNKNOWN = 9999999999;
 
@@ -3426,7 +3429,7 @@ function fromPanel(panel, data, now) {
   const limit = Number(u.data_limit);
   let expire = 0;
   if (u.status === 'on_hold') {
-    const hold = panel === 'pasarguard' ? Number(u.on_hold_expire_duration) : 0;
+    const hold = HOLDS_DURATION.indexOf(panel) > -1 ? Number(u.on_hold_expire_duration) : 0;
     expire = hold > 0 ? -Math.trunc(hold) : HOLD_UNKNOWN;
   } else if (u.expire !== null && u.expire !== undefined && u.expire !== '' && u.expire !== 0) {
     const at = instant(u.expire);
@@ -3551,6 +3554,10 @@ function createPoller(ctx) {
   return {
     start: function () {
       lastOk = Date.now();
+      if (NO_POLL.indexOf(ctx.panel) > -1) {
+        halted = true;
+        return;
+      }
       doc.addEventListener('visibilitychange', onVisibility);
       schedule(interval());
     },
@@ -3783,6 +3790,8 @@ function renderBar(el, info, i18n) {
   }));
 
   if (fill.style.inlineSize !== width) fill.style.inlineSize = width;
+  const pi = String(Math.round(barWidth(info.pct)));
+  if (track.style.getPropertyValue('--pi') !== pi) track.style.setProperty('--pi', pi);
   setText(row.lastElementChild, text);
 }
 

@@ -88,6 +88,7 @@ const SUBST = [
   [/^\$\(basename "\$dir"\)$/, "${BACKUP}"],
   [/^\$\(printf '%s' "\$found" \| tr '\\n' ' '\)$/, "${PANELS}"],
   [/^\$\(rt_panel_rebecca_image\)$/, "${IMAGE}"],
+  [/^\$\(rt_panel_openvpn_page\)$/, "${PAGE}"],
   [/^\$\(\(n_avail - n_missing\)\)$/, "${N_PRESENT}"],
 ];
 

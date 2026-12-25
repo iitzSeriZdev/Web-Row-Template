@@ -1,6 +1,6 @@
 ---
 title: حذف
-description: Row-Template را حذف کنید و پنل را به صفحهٔ داخلی‌اش برگردانید — روی 3X-UI، PasarGuard و Rebecca — چه چیزی حذف می‌شود، چه چیزی هرگز دست نمی‌خورد، و پاک‌سازی دستی.
+description: Row-Template را حذف کنید و پنل را به صفحه‌ای که پیش‌تر داشت برگردانید — روی 3X-UI، PasarGuard، Rebecca، ov-panel و IDONT-PANEL — چه چیزی حذف می‌شود، چه چیزی هرگز دست نمی‌خورد، و پاک‌سازی دستی.
 ---
 
 ```bash
@@ -27,7 +27,7 @@ RT_ASSUME_YES=1 row-template uninstall
 
 ### پنل را به صفحه‌ای که داشت برمی‌گرداند — فقط آنچه Row-Template تنظیم کرده بود
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 وقتی `sqlite3` بتواند `subThemeDir` پنل را بخواند:
@@ -52,9 +52,19 @@ RT_ASSUME_YES=1 row-template uninstall
 دو تنظیم اشتراک Rebecca دقیقاً همان‌طور که پیش از Row-Template بودند بازگردانده می‌شوند — با استفاده از عکس فوری‌ای که هنگام فعال‌سازی گرفته شد — و صفحه‌ای که Row-Template گذاشته بود حذف می‌شود. اگر از آن زمان صفحهٔ دیگری در داشبورد انتخاب کرده‌اید، تنظیمات دست نمی‌خورند. با MySQL/MariaDB یا بدون `sqlite3` تنظیمات نوشته نمی‌شوند، پس به شما گفته می‌شود خودتان صفحه را برگردانید (به `subscription/index.html`، یعنی صفحهٔ خود Rebecca، یا صفحهٔ خودتان).
 
 </Tab>
+<Tab>
+
+نسخهٔ اصلی `/opt/ov-panel/frontend/templates/subscription.html` را که Row-Template در `/etc/row-template/saved/ov-panel-subscription.html` ذخیره کرده برگردانده می‌شود و `ov-panel.service`ِ در حال اجرا یک بار ری‌استارت می‌شود. این کار فقط وقتی انجام می‌شود که `subscription.html` هنوز صفحهٔ Row-Template است و کپی ذخیره‌شده هنوز با SHA-256 ثبت‌شده هنگام فعال‌سازی می‌خواند؛ اگر صفحه از آن پس تغییر کرده باشد (به‌روزرسانی ov-panel یا ویرایش خودتان)، Row-Template آن را دست نمی‌زند و به شما می‌گوید کپی ذخیره‌شده کجاست.
+
+</Tab>
+<Tab>
+
+بلوک Row-Template از `/opt/idontpanel/.env` حذف می‌شود و فایل دقیقاً به بایت‌های قبلی‌اش برمی‌گردد؛ صفحه‌ای که Row-Template گذاشته بود حذف می‌شود (فایلی در آن مسیر که Row-Template نساخته دست نمی‌خورد)؛ و پنلِ در حال اجرا یک بار ری‌استارت می‌شود (`docker compose up -d`) تا به صفحه‌ای که داشت برگردد.
+
+</Tab>
 </Tabs>
 
-در PasarGuard و Rebecca پنل **اول** برگردانده می‌شود: اگر این کار شکست بخورد، حذف پیش از پاک کردن هر چیزی متوقف می‌شود و پنل و Row-Template هر دو دقیقاً مثل قبل می‌مانند.
+در PasarGuard، Rebecca، ov-panel و IDONT-PANEL پنل **اول** برگردانده می‌شود: اگر این کار شکست بخورد، حذف پیش از پاک کردن هر چیزی متوقف می‌شود و پنل و Row-Template هر دو دقیقاً مثل قبل می‌مانند.
 
 ### فایل‌های Row-Template را حذف می‌کند
 
@@ -66,7 +76,7 @@ RT_ASSUME_YES=1 row-template uninstall
 
 </Steps>
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```text
@@ -94,11 +104,29 @@ RT_ASSUME_YES=1 row-template uninstall
 ```
 
 </Tab>
+<Tab>
+
+```text
+  ok   ov-panel is back on the subscription page it had before Row-Template.
+  ok   Removed Row-Template files from /etc/row-template.
+  ov-panel's users, nodes and OpenVPN configs were left untouched.
+```
+
+</Tab>
+<Tab>
+
+```text
+  ok   IDONT PANEL is back on the subscription page it had before Row-Template.
+  ok   Removed Row-Template files from /etc/row-template.
+  IDONT PANEL's users, nodes, settings and database were left untouched.
+```
+
+</Tab>
 </Tabs>
 
 ## چیزهایی که هرگز دست نمی‌خورند
 
-خود پنل و داده‌هایش: در 3X-UI پایگاه‌داده‌اش (جز پاک کردن `subThemeDir` که بالا آمد)، اینباندها، کلاینت‌ها و گواهی‌ها؛ در PasarGuard و Rebecca کاربران، نودها، هاست‌ها، تنظیمات و پایگاه‌داده‌هایشان (جز انتخاب صفحه‌ای که Row-Template تنظیم کرده بود، که بالا آمد).
+خود پنل و داده‌هایش: در 3X-UI پایگاه‌داده‌اش (جز پاک کردن `subThemeDir` که بالا آمد)، اینباندها، کلاینت‌ها و گواهی‌ها؛ در PasarGuard، Rebecca و IDONT-PANEL کاربران، نودها، هاست‌ها، تنظیمات و پایگاه‌داده‌هایشان (جز انتخاب صفحه‌ای که Row-Template تنظیم کرده بود، که بالا آمد)؛ و در ov-panel کاربران، نودها، تنظیمات و پیکربندی‌های OpenVPN آن (Row-Template فقط همان یک تمپلیت اشتراک را جایگزین کرد و نسخهٔ اصلی را برگرداند).
 
 <div id="if-uninstall-cannot-run" />
 
@@ -110,7 +138,7 @@ RT_ASSUME_YES=1 row-template uninstall
 
 ### پنل را برگردانید
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 در پنل **Panel Settings → Subscription** را باز کنید، **Sub Theme Directory** را خالی کنید، ذخیره کنید و پنل را ری‌استارت کنید.
@@ -126,11 +154,21 @@ RT_ASSUME_YES=1 row-template uninstall
 در داشبورد Rebecca **Settings → Subscription → Templates** را باز کنید و **Subscription page template** را به `subscription/index.html` (یا صفحهٔ خودتان) برگردانید.
 
 </Tab>
+<Tab>
+
+نسخهٔ اصلی را برگردانید: `cp /etc/row-template/saved/ov-panel-subscription.html /opt/ov-panel/frontend/templates/subscription.html` — مگر اینکه `subscription.html` پس از جایگزینی توسط Row-Template تغییر کرده باشد، که در آن صورت دست نزنید و از تمپلیت به‌روزشدهٔ پنل استفاده کنید — سپس `systemctl restart ov-panel.service`.
+
+</Tab>
+<Tab>
+
+بلوک را از `# >>> row-template` تا `# <<< row-template <<<` در `/opt/idontpanel/.env` حذف کنید، سپس پنل را دوباره بسازید: `docker compose -f /opt/idontpanel/docker-compose.yml up -d`.
+
+</Tab>
 </Tabs>
 
 ### فایل‌ها را حذف کنید
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```bash
@@ -157,6 +195,24 @@ rm -f /usr/local/bin/row-template
 ```
 
 اگر Rebecca پوشهٔ تمپلیت سفارشی خودش را دارد، به‌جای آن پوشهٔ `row-template` را همان‌جا حذف کنید.
+
+</Tab>
+<Tab>
+
+```bash
+rm -rf /etc/row-template   # includes saved/ — put the original back first (above)
+rm -f /usr/local/bin/row-template
+```
+
+</Tab>
+<Tab>
+
+```bash
+rm -rf /etc/row-template /var/lib/idontpanel/templates/row-template
+rm -f /usr/local/bin/row-template
+```
+
+اگر پنل از `CUSTOM_TEMPLATES_DIRECTORY` خودتان استفاده می‌کند، به‌جای آن پوشهٔ `row-template` را همان‌جا حذف کنید.
 
 </Tab>
 </Tabs>

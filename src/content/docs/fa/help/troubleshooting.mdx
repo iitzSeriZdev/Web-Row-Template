@@ -1,6 +1,6 @@
 ---
 title: عیب‌یابی
-description: نشانه‌ها، علت‌های معمول و راه حل — روی 3X-UI، PasarGuard و Rebecca، از صفحه‌ای که نمایش داده نمی‌شود تا لوگویی که رد می‌شود. با row-template verify شروع کنید.
+description: نشانه‌ها، علت‌های معمول و راه حل — روی 3X-UI، PasarGuard، Rebecca، ov-panel و IDONT-PANEL، از صفحه‌ای که نمایش داده نمی‌شود تا لوگویی که رد می‌شود. با row-template verify شروع کنید.
 ---
 
 بیشتر مشکلات در یک فرمان پیدا می‌شوند. اول آن را با root اجرا کنید:
@@ -17,7 +17,7 @@ row-template verify
 
 ## مشترکان هنوز صفحهٔ داخلی پنل را می‌بینند
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 1. **تنظیم را بررسی کنید.** در **Panel Settings → Subscription**، مقدار **Sub Theme Directory** باید دقیقاً `/etc/3x-ui/sub_templates/row-template` باشد — بدون اسلش یا فاصلهٔ انتهایی.
@@ -41,6 +41,21 @@ row-template verify
 3. **تنظیمات اختصاصی ادمین‌ها را بررسی کنید.** ادمینی که تنظیمات تمپلیت اشتراک خودش را دارد آن را برای کاربرانش نگه می‌دارد؛ `verify` می‌گوید چند ادمین چنین‌اند.
 
 </Tab>
+<Tab>
+
+1. **`row-template verify` را اجرا کنید.** خط `ov-panel selects the Row-Template page, and the placed page is current` تأیید می‌کند که `/opt/ov-panel/frontend/templates/subscription.html` همان صفحهٔ ساخته‌شده است.
+2. **پنل را ری‌استارت کنید** اگر verify می‌گوید ov-panelِ در حال اجرا هنوز از صفحه استفاده نمی‌کند: `systemctl restart ov-panel.service`. پنل تک‌فایل تمپلیتش را با Jinja2 رندر می‌کند و هنگام ری‌استارت دوباره بارگذاری‌اش می‌کند.
+3. **بررسی کنید فایل تغییر نکرده باشد.** به‌روزرسانی ov-panel ممکن است `subscription.html` خودش را روی صفحهٔ Row-Template بنویسد. `verify` آن را گزارش می‌دهد؛ `row-template` را اجرا کنید و **5 — Activate / Re-apply theme** را انتخاب کنید تا صفحه برگردد — نسخهٔ اصلی ذخیره‌شده دست‌نخورده می‌ماند، پس حذف و بازگردانی همچنان آن را برمی‌گردانند.
+
+</Tab>
+<Tab>
+
+1. **`row-template verify` را اجرا کنید.** خط `IDONT PANEL selects the Row-Template page, and the placed page is current` فایل‌ها و `.env` را تأیید می‌کند.
+2. **پنل را ری‌استارت کنید** اگر verify می‌گوید IDONT PANELِ در حال اجرا هنوز از صفحه استفاده نمی‌کند: `docker compose -f /opt/idontpanel/docker-compose.yml up -d` (نصب Docker) یا `systemctl restart pasarguard.service` (نصب از سورس). پنل فایل `.env` را فقط هنگام شروع می‌خواند.
+3. **خطوط خودتان در `.env` را بررسی کنید.** خط `SUBSCRIPTION_PAGE_TEMPLATE`ی از خودتان که **پایین‌تر** از بلوک Row-Template باشد اعمال می‌شود، چون آخرین مقداردهی ملاک است.
+4. **آنچه همچنان اولویت دارد را بررسی کنید.** ادمینی که تمپلیت اشتراک خودش را دارد، یا تمپلیتی از کاتالوگ در پنل انتخاب کرده، آن را برای کاربرانش نگه می‌دارد، و تنظیم **disable subscription template** باعث می‌شود پنل به‌جای هر صفحه‌ای، اشتراک خام را به مرورگرها بفرستد. `verify` همه را گزارش می‌دهد.
+
+</Tab>
 </Tabs>
 
 اگر `verify` موفق است اما مرورگر شما هنوز صفحهٔ قدیمی را نشان می‌دهد، ممکن است چیزی بین شما و پنل — یک CDN یا پراکسی کش‌کننده — نسخهٔ ذخیره‌شده‌ای را ارائه کند.
@@ -49,17 +64,21 @@ row-template verify
 
 `panel rebecca: this is Rebecca 0.0.x, the Python edition …` — ایمیج `rebeccapanel/rebecca` در Docker Hub هنوز نسخهٔ پایتونی 0.0.x است که نمی‌تواند صفحهٔ Rebecca در Row-Template را رندر کند؛ با آن، Rebecca تنظیم را می‌پذیرفت و بی‌صدا همان صفحهٔ خودش را ارائه می‌داد. نصب‌کننده پیش از هر تغییری آن را رد می‌کند. Rebecca نسخهٔ **1.x**، یعنی نسخهٔ Go، را با نصب‌کنندهٔ باینری Rebecca (`rebecca-binary.sh`) نصب کنید — نصبی که Row-Template روی آن آزموده شده — و نصب‌کننده را دوباره اجرا کنید.
 
+## نصب‌کننده Ovira را رد می‌کند
+
+`Ovira detected, but Row-Template cannot install a subscription page on Ovira.` — صفحهٔ اشتراک Ovira درون باینری بستهٔ آن کامپایل شده و فقط از داشبورد خودش (**Settings → Subscription page**: پوسته، رنگ لهجه، نام برند، لینک پشتیبانی) ظاهر می‌گیرد. فایل صفحه‌ای برای گذاشتن وجود ندارد، پس Row-Template فقط Ovira را تشخیص می‌دهد و پیش از هر تغییری این را می‌گوید. چیزی تغییر نکرده و نصب‌کننده با خطا خارج می‌شود.
+
 ## نصب‌کننده می‌گوید بیش از یک پنل نصب است
 
-`more than one panel is installed here (…); choose one with RT_PANEL=3xui|pasarguard|rebecca.` — سرور چند پنل پشتیبانی‌شده دارد و نصب اسکریپتی نمی‌تواند بپرسد به کدام سرویس بدهد. نصب‌کننده را با `RT_PANEL` برابر همان پنل دوباره اجرا کنید، یا آن را در ترمینال اجرا کنید و پنل را از فهرست انتخاب کنید. هر نصب به یک پنل سرویس می‌دهد.
+`more than one panel is installed here (…); choose one with RT_PANEL=<panel id> (3xui pasarguard rebecca openvpn idont ovira).` — سرور چند پنل پشتیبانی‌شده دارد و نصب اسکریپتی نمی‌تواند بپرسد به کدام سرویس بدهد. نصب‌کننده را با `RT_PANEL` برابر همان پنل (`openvpn` یعنی ov-panel، `idont` یعنی IDONT-PANEL) دوباره اجرا کنید، یا آن را در ترمینال اجرا کنید و پنل را از فهرست انتخاب کنید. هر نصب به یک پنل سرویس می‌دهد.
 
 ## نصب‌کننده می‌گوید هیچ پنل پشتیبانی‌شده‌ای پیدا نشد
 
-`no supported panel was detected on this host: …` — نصب‌کننده نه 3X-UI، نه PasarGuard و نه Rebecca را پیدا کرد. یک پنل فقط وقتی نصب‌شده به حساب می‌آید که دو نشانهٔ مستقل از آن با هم بخوانند ([پیش‌نیازها](/docs/requirements/#check-your-panel) را ببینید)؛ اگر خطی در بالا می‌گوید پنلی *نیمه‌نصب* است، نصب همان پنل را کامل یا تعمیر کنید. Row-Template باید روی همان سروری نصب شود که پنل روی آن است. برای 3X-UI، نصب‌کننده دنبال `/usr/local/x-ui/x-ui`، `/usr/local/bin/x-ui`، فرمان `x-ui` در `PATH` یا سرویس systemd با نام `x-ui.service` می‌گردد؛ 3X-UIی که داخل کانتینر یا با نام دیگری نصب شده پیدا نمی‌شود.
+`no supported panel was detected on this host: …` — نصب‌کننده هیچ‌کدام از 3X-UI، PasarGuard، Rebecca، ov-panel، IDONT-PANEL یا Ovira را پیدا نکرد. یک پنل فقط وقتی نصب‌شده به حساب می‌آید که دو نشانهٔ مستقل از آن با هم بخوانند ([پیش‌نیازها](/docs/requirements/#check-your-panel) را ببینید)؛ اگر خطی در بالا می‌گوید پنلی *نیمه‌نصب* است، نصب همان پنل را کامل یا تعمیر کنید. Row-Template باید روی همان سروری نصب شود که پنل روی آن است. برای 3X-UI، نصب‌کننده دنبال `/usr/local/x-ui/x-ui`، `/usr/local/bin/x-ui`، فرمان `x-ui` در `PATH` یا سرویس systemd با نام `x-ui.service` می‌گردد؛ 3X-UIی که داخل کانتینر یا با نام دیگری نصب شده پیدا نمی‌شود.
 
 ## فعال‌سازی شکست خورد و بازگردانده شد
 
-در PasarGuard و Rebecca فعال‌سازی یک تراکنش است: اگر مرحله‌ای شکست بخورد، تنظیمات پنل از عکس فوری‌ای که درست پیش از آن گرفته شده بازگردانده می‌شوند و این را می‌بینید: `… was restored exactly to its state before the attempt.` خود Row-Template نصب باقی می‌ماند. علت را در خط `panel pasarguard:` یا `panel rebecca:` بالای آن بخوانید — اغلب پنلی که ری‌استارت نشد، یا `CUSTOM_TEMPLATES_DIRECTORY`ی بیرون از پوشه‌ای که کانتینر به اشتراک می‌گذارد — آن را برطرف کنید، سپس `row-template` را اجرا کنید و **5 — Activate / Re-apply theme** را انتخاب کنید.
+در PasarGuard، Rebecca، ov-panel و IDONT-PANEL فعال‌سازی یک تراکنش است: اگر مرحله‌ای شکست بخورد، وضعیت پنل از عکس فوری‌ای که درست پیش از آن گرفته شده بازگردانده می‌شود و این را می‌بینید: `… was restored exactly to its state before the attempt.` خود Row-Template نصب باقی می‌ماند. علت را در خط `panel pasarguard:`، `panel rebecca:`، `panel openvpn:` یا `panel idont:` بالای آن بخوانید — اغلب پنلی که ری‌استارت نشد، `CUSTOM_TEMPLATES_DIRECTORY`ی بیرون از پوشه‌ای که کانتینر به اشتراک می‌گذارد، یا صفحه‌ای از ov-panel که پس از جایگزینی Row-Template تغییر کرده — آن را برطرف کنید، سپس `row-template` را اجرا کنید و **5 — Activate / Re-apply theme** را انتخاب کنید.
 
 ## اپ‌های VPN به‌جای پیکربندی، HTML دریافت می‌کنند
 
@@ -67,7 +86,7 @@ row-template verify
 
 ## صفحه نمایش داده می‌شود اما ارقام هرگز به‌روز نمی‌شوند
 
-صفحه برای به‌روزرسانی، ارقام را از پنل شما می‌پرسد: در 3X-UI نشانی خودش را با `?format=info`، و در PasarGuard و Rebecca نشانی `/<token>/info` پنل را (1.4.0؛ در 1.3.x این دو پنل اصلاً به‌روز نمی‌شدند). اگر یک reverse proxy رشتهٔ پرس‌وجو را حذف کند یا آن نشانی را به پنل نرساند، صفحه ارقامی را که با آن‌ها ارائه شده نگه می‌دارد و پانویسش می‌گوید **Live updates stopped.** یا **Live updates are not available on this panel** (در صفحهٔ فارسی: «به‌روزرسانی زنده متوقف شد.» یا «به‌روزرسانی زنده در این پنل در دسترس نیست»). این نشانی را هم مثل خود نشانی اشتراک به پنل برسانید. پاسخی که صفحه نشناسد عمداً به‌روزرسانی را متوقف می‌کند؛ بارگذاری دوبارهٔ صفحه آن را دوباره شروع می‌کند.
+صفحه برای به‌روزرسانی، ارقام را از پنل شما می‌پرسد: در 3X-UI نشانی خودش را با `?format=info`؛ در PasarGuard و Rebecca (از 1.4.0) و IDONT-PANEL (از 1.5.0) نشانی `/<token>/info` پنل را. **ov-panel نقطهٔ پایانی زنده ندارد**، پس آنجا پانویس می‌گوید **Live updates are not available on this panel** («به‌روزرسانی زنده در این پنل در دسترس نیست») و صفحه ارقامی را که با آن‌ها ارائه شده نگه می‌دارد — این عمدی است، نه ایراد. در پنل‌های دیگر، اگر یک reverse proxy رشتهٔ پرس‌وجو را حذف کند یا آن نشانی را به پنل نرساند، صفحه ارقامی را که با آن‌ها ارائه شده نگه می‌دارد و پانویسش می‌گوید **Live updates stopped.** یا **Live updates are not available on this panel** (در صفحهٔ فارسی: «به‌روزرسانی زنده متوقف شد.» یا «به‌روزرسانی زنده در این پنل در دسترس نیست»). این نشانی را هم مثل خود نشانی اشتراک به پنل برسانید. پاسخی که صفحه نشناسد عمداً به‌روزرسانی را متوقف می‌کند؛ بارگذاری دوبارهٔ صفحه آن را دوباره شروع می‌کند.
 
 ## فعال‌سازی خودکار در دسترس نیست
 

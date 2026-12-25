@@ -1,6 +1,6 @@
 ---
 title: شروع سریع
-description: Row-Template را روی سرور 3X-UI، PasarGuard یا Rebecca نصب کنید، آن را صفحهٔ فعال اشتراک کنید و از درستی کار مطمئن شوید — در سه مرحله.
+description: Row-Template را روی سرور 3X-UI، PasarGuard، Rebecca، ov-panel یا IDONT-PANEL نصب کنید، آن را صفحهٔ فعال اشتراک کنید و از درستی کار مطمئن شوید — در سه مرحله.
 ---
 
 این صفحه مسیر کوتاه است. هر مرحله به توضیح کامل پیوند دارد، اگر خواستید.
@@ -21,7 +21,7 @@ sudo -i
 
 بررسی کنید پنل شما از پنل‌هایی است که Row-Template پشتیبانی می‌کند:
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 نسخه باید **3.6.0 یا جدیدتر** باشد:
@@ -50,6 +50,25 @@ systemctl status rebecca
 ```
 
 </Tab>
+<Tab>
+
+ov-panel (primeZdev/ov-panel)، پنلی که فقط OpenVPN ارائه می‌دهد — FastAPI + Jinja2، که به‌صورت `ov-panel.service` از `/opt/ov-panel` اجرا می‌شود:
+
+```bash
+systemctl status ov-panel.service
+ls -l /opt/ov-panel/frontend/templates/subscription.html
+```
+
+</Tab>
+<Tab>
+
+IDONT-PANEL (durwinam/IDONT-PANEL)، انشعابی از PasarGuard — نصب رسمی Docker آن را در `/opt/idontpanel` با داده در `/var/lib/idontpanel` می‌گذارد (چیدمان قدیمی `/opt/pasarguardpro` هم شناسایی می‌شود):
+
+```bash
+docker compose -f /opt/idontpanel/docker-compose.yml ps
+```
+
+</Tab>
 </Tabs>
 
 برای همهٔ چیزهایی که نصب‌کننده لازم دارد، [پیش‌نیازها](/docs/requirements/) را ببینید.
@@ -75,7 +94,7 @@ bash <(curl -fsSL https://github.com/iitzSeriZdev/Row-Template/releases/latest/d
 
 اگر نصب‌کننده Row-Template را برایتان فعال کرده، مستقیم سراغ `verify` بروید. در غیر این صورت:
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 در پنل **Panel Settings → Subscription** را باز کنید، **Sub Theme Directory** را دقیقاً روی این مسیر بگذارید و ذخیره کنید:
@@ -100,6 +119,16 @@ Custom templates directory:   /var/lib/rebecca/templates
 ```
 
 </Tab>
+<Tab>
+
+صفحه در `/opt/ov-panel/frontend/templates/subscription.html` سر جایش است. اگر از فعال‌سازی گذشتید، `row-template` را اجرا کنید و **5 — Activate / Re-apply theme** را انتخاب کنید، که صفحه را دوباره سر جایش می‌گذارد و `ov-panel.service` را یک بار ری‌استارت می‌کند.
+
+</Tab>
+<Tab>
+
+فعال‌سازی خودکار است. اگر از آن گذشتید، `row-template` را اجرا کنید و **5 — Activate / Re-apply theme** را انتخاب کنید.
+
+</Tab>
 </Tabs>
 
 سپس کل نصب را بررسی کنید:
@@ -119,7 +148,7 @@ row-template verify
     نام سرویس، لینک پشتیبانی و لوگو را هر زمان تغییر دهید.
   </Card>
   <Card title="تعویض طرح" href="/docs/templates/choosing/" icon="panels-top-left">
-    هفده طرح را مقایسه کنید و با خیال راحت عوض کنید.
+    نوزده طرح را مقایسه کنید و با خیال راحت عوض کنید.
   </Card>
   <Card title="منوی مدیریت" href="/docs/management/manager/" icon="terminal">
     برای منوی تعاملی `row-template` را اجرا کنید.
