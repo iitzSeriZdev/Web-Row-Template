@@ -1,6 +1,6 @@
 ---
 title: پیش‌نیازها
-description: سرور پیش از نصب Row-Template روی 3X-UI، PasarGuard یا Rebecca به چه چیزهایی نیاز دارد و هر مورد را چطور بررسی کنید.
+description: سرور پیش از نصب Row-Template روی 3X-UI، PasarGuard، Rebecca، ov-panel یا IDONT-PANEL به چه چیزهایی نیاز دارد و هر مورد را چطور بررسی کنید.
 ---
 
 Row-Template روی همان سروری اجرا می‌شود که پنل شما روی آن است. به چیزی جز ابزارهای استاندارد لینوکس نیاز ندارد؛ تنها افزونهٔ اختیاری، یعنی `sqlite3`، به آن اجازه می‌دهد در 3X-UI و Rebecca خودش فعال شود، به‌جای اینکه از شما بخواهد مقداری را در پنل تنظیم کنید.
@@ -9,11 +9,11 @@ Row-Template روی همان سروری اجرا می‌شود که پنل شم�
 
 | پیش‌نیاز | برای چه | الزامی؟ |
 |---|---|---|
-| یک پنل پشتیبانی‌شده: **3X-UI** (MHSanaei) نسخهٔ **3.6.0 یا جدیدتر**، **PasarGuard نسخهٔ 5.x** یا **Rebecca نسخهٔ 1.x** (نصب باینری) | همه چیز — نصب‌کننده پنلی را که نتواند شناسایی کند، 3X-UI قدیمی‌تر از 3.6.0 و ایمیج Docker نسخهٔ 0.0.x از Rebecca را رد می‌کند | بله |
+| یک پنل پشتیبانی‌شده: **3X-UI** (MHSanaei) نسخهٔ **3.6.0 یا جدیدتر**، **PasarGuard نسخهٔ 5.x**، **Rebecca نسخهٔ 1.x** (نصب باینری)، **ov-panel** (primeZdev/ov-panel) یا **IDONT-PANEL** (durwinam/IDONT-PANEL) | همه چیز — نصب‌کننده پنلی را که نتواند شناسایی کند، 3X-UI قدیمی‌تر از 3.6.0، ایمیج Docker نسخهٔ 0.0.x از Rebecca و Ovira (تشخیص داده می‌شود، اما صفحه‌اش قابل جایگزینی نیست) را رد می‌کند | بله |
 | دسترسی root | نصب، پیکربندی، به‌روزرسانی، بازگردانی، حذف | بله |
 | `bash`، `tar`، `sha256sum` (یا `shasum`) | بررسی و استخراج نسخه | بله |
 | `curl` | دانلود نسخه؛ بررسی‌های زندهٔ صفحه | بله، مگر اینکه [از یک پوشهٔ محلی نصب کنید](/docs/installation/manual/) |
-| `flock` (از util-linux) | PasarGuard و Rebecca: قفل تراکنش فعال‌سازی | در PasarGuard و Rebecca — تقریباً روی همهٔ سیستم‌های لینوکس موجود است |
+| `flock` (از util-linux) | PasarGuard، Rebecca، ov-panel و IDONT-PANEL: قفل تراکنش فعال‌سازی | در PasarGuard و Rebecca — تقریباً روی همهٔ سیستم‌های لینوکس موجود است |
 | `sqlite3` | 3X-UI: تنظیم و بررسی خودکار `subThemeDir`. Rebecca: انتخاب و بررسی خودکار صفحه | اختیاری — بدون آن یک مقدار را در پنل تنظیم می‌کنید |
 | `systemd` با سرویس `x-ui.service` | 3X-UI: توقف و راه‌اندازی دوبارهٔ پنل پیرامون نوشتن خودکار `subThemeDir` | اختیاری |
 | دسترسی HTTPS به GitHub | نصب یک‌خطی و `row-template update` | مگر اینکه از پوشهٔ محلی نصب کنید |
@@ -28,7 +28,7 @@ Row-Template هیچ runtime‌ای به سرور شما اضافه نمی‌کن
 
 نصب‌کننده تشخیص می‌دهد کدام پنل نصب است. یک پنل فقط وقتی نصب‌شده به حساب می‌آید که **دو نشانهٔ مستقل** از آن با هم بخوانند؛ پنلی که فقط بخشی از آن وجود دارد، به‌جای حدس زدن، رد می‌شود. روی سروری با بیش از یک پنل پشتیبانی‌شده، نصب تعاملی می‌پرسد به کدام سرویس بدهد، و نصب تازهٔ اسکریپتی **باید** آن را با `RT_PANEL` نام ببرد — [متغیرهای محیطی](/docs/installation/environment/#panel-and-terminal) را ببینید.
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 نصب‌کننده فایل اجرایی پنل را به ترتیب در `/usr/local/x-ui/x-ui`، سپس `/usr/local/bin/x-ui` و سپس هر `x-ui` در `PATH` جست‌وجو می‌کند، و سرویس systemd با نام `x-ui.service` را هم. نسخه را از خود فایل اجرایی می‌خواند:
@@ -64,6 +64,31 @@ systemctl status rebecca
 **ایمیج Docker مربوط به Rebecca پشتیبانی نمی‌شود.** ایمیج `rebeccapanel/rebecca` در Docker Hub هنوز نسخهٔ پایتونی 0.0.x است که صفحه‌ها را از زمینهٔ دیگری رندر می‌کند و نمی‌تواند این صفحه را رندر کند. نصب‌کننده پیش از هر تغییری نسخه را تشخیص می‌دهد و آن را رد می‌کند؛ به‌جای آن از Rebecca نسخهٔ 1.x با نصب‌کنندهٔ باینری‌اش (`rebecca-binary.sh`) استفاده کنید.
 
 فعال‌سازی خودکار به پایگاه‌دادهٔ پیش‌فرض **SQLite** پنل Rebecca و فرمان `sqlite3` نیاز دارد. با MySQL/MariaDB صفحه همچنان گذاشته می‌شود و خودتان در داشبورد انتخابش می‌کنید.
+
+</Tab>
+<Tab>
+
+ov-panel (primeZdev/ov-panel)، پنلی که فقط OpenVPN ارائه می‌دهد — FastAPI + Jinja2، که به‌صورت `ov-panel.service` از `/opt/ov-panel` اجرا می‌شود. نشانه‌هایی که بررسی می‌شوند: برنامهٔ `/opt/ov-panel/main.py` (که `backend.app:api` را نام می‌برد)، واحد systemd با نام `ov-panel.service`، پایگاه‌دادهٔ پنل `ov-panel.db` (در `/var/lib/ov-panel` یا `/opt/ov-panel/data`)، و فرمان `ov-panel` در `/usr/local/bin/ov-panel`.
+
+```bash
+systemctl status ov-panel.service
+ls -l /opt/ov-panel/frontend/templates/subscription.html
+```
+
+برای فعال‌سازی خودکار چیز اضافه‌ای لازم نیست: Row-Template تنها فایل تمپلیت را جایگزین می‌کند، پس از ذخیرهٔ نسخهٔ اصلی، و پنلِ در حال اجرا را یک بار ری‌استارت می‌کند.
+
+</Tab>
+<Tab>
+
+IDONT-PANEL (durwinam/IDONT-PANEL)، انشعابی از PasarGuard — به همان شکلی که نصب‌کنندهٔ رسمی‌اش آن را می‌گذارد: برنامه در `/opt/idontpanel` (قدیمی `/opt/pasarguardpro`)، داده در `/var/lib/idontpanel` (قدیمی `/var/lib/pasarguardpro`). نشانه‌هایی که بررسی می‌شوند: `/opt/idontpanel/.env`؛ فایل compose‌ای که `idont/panel` را اجرا می‌کند (پروژهٔ `idontpanel`، سرویس `pasarguard`) یا واحد systemd با نام `pasarguard.service` (نصب از سورس)؛ فرمان `idontpanel` در `/usr/local/bin/idontpanel`؛ و پوشهٔ دادهٔ `/var/lib/idontpanel`.
+
+```bash
+ls -l /opt/idontpanel/.env
+docker compose -f /opt/idontpanel/docker-compose.yml ps   # the official (Docker) install
+systemctl status pasarguard.service                         # a source install
+```
+
+برای فعال‌سازی خودکار چیز اضافه‌ای لازم نیست: Row-Template بلوک را به `.env` اضافه می‌کند و پنلِ در حال اجرا را یک بار ری‌استارت می‌کند.
 
 </Tab>
 </Tabs>

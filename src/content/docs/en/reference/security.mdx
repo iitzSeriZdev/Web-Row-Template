@@ -27,7 +27,7 @@ What a checksum does and does not prove is explained in [Release verification](/
 
 - **Atomic writes.** Every file is written to a temporary name beside its target and renamed into place, so readers see the whole old file or the whole new one.
 - **Validate before swap.** A new page is generated and structurally validated before it replaces the live one. A failure leaves the live page untouched.
-- **Automatic restore.** Updates, template switches, branding changes and rollbacks snapshot the current state first and restore it if a later step fails. On PasarGuard and Rebecca, activation snapshots the panel's settings, and a restore is confirmed by reading them back and comparing them with the snapshot — never assumed.
+- **Automatic restore.** Updates, template switches, branding changes and rollbacks snapshot the current state first and restore it if a later step fails. On PasarGuard, Rebecca, ov-panel and IDONT-PANEL, activation snapshots the panel's state, and a restore is confirmed by reading it back and comparing it with the snapshot — never assumed.
 - **No writes through symlinks.** Row-Template refuses to write to, or delete, a path that is a symbolic link.
 - **Contained deletes.** Old backups are removed only from strictly inside the backups folder, never the folder itself. Uninstall first confirms the directory is a Row-Template installation and refuses system paths outright; it removes the `row-template` command only if the file is Row-Template's own launcher.
 
@@ -36,16 +36,16 @@ What a checksum does and does not prove is explained in [Release verification](/
 - **Fail-closed detection.** A panel counts as installed only when two independent signs of it agree; a half-installed panel is refused rather than guessed at. On a server with several panels, a scripted install must name one with `RT_PANEL`, and an installation never switches to another panel on its own.
 - **Fail-closed checks.** Installation refuses a 3X-UI below 3.6.0, or one whose version cannot be read, and Rebecca's 0.0.x Docker image — which would accept the setting and silently keep serving its own page — before anything is changed.
 - **No guessing the database.** If the first 3X-UI database found is not a real SQLite file, it is refused rather than replaced by another candidate that might belong to a different installation.
-- **The smallest change.** On 3X-UI only `subThemeDir` is ever written, with the service stopped and the result read back. On PasarGuard, one marked block is appended to `.env` and none of your lines is edited; uninstall returns `.env` to its exact previous bytes. On Rebecca, two fields of the subscription settings are set, and restored exactly on uninstall.
-- **Every value escaped.** PasarGuard's template engine does not escape values by default, so every Row-Template page for PasarGuard and Rebecca wraps its body in an explicit autoescape block: a username or a link remark can never inject markup.
-- **No secrets in output.** On 3X-UI the live checks read one client's subscription ID to build a local test request; it is never printed, logged or stored. On PasarGuard and Rebecca no subscription is ever looked up. PasarGuard's `.env` — which holds your admin password, JWT secret and database URL — is read only for the two page keys, never printed and never copied into a backup, and no Rebecca database password is ever asked for, read or printed. The manager's info screen shows only whether a support link is set, not the link.
+- **The smallest change.** On 3X-UI only `subThemeDir` is ever written, with the service stopped and the result read back. On PasarGuard and IDONT-PANEL, one marked block is appended to `.env` and none of your lines is edited; uninstall returns `.env` to its exact previous bytes. On Rebecca, two fields of the subscription settings are set, and restored exactly on uninstall. On ov-panel, the one subscription template is replaced, and the panel's original is saved outside the panel tree, written once, and restored by uninstall and rollback while it still matches its recorded SHA-256.
+- **Every value escaped.** PasarGuard's template engine does not escape values by default, so every Row-Template page for PasarGuard, IDONT-PANEL and ov-panel (Jinja2) and Rebecca (pongo2) wraps its body in an explicit autoescape block: a username or a link remark can never inject markup.
+- **No secrets in output.** On 3X-UI the live checks read one client's subscription ID to build a local test request; it is never printed, logged or stored. On PasarGuard, Rebecca, ov-panel and IDONT-PANEL no subscription is ever looked up. PasarGuard's and IDONT-PANEL's `.env` — which holds your admin password, JWT secret and database URL — is read only for the two page keys, never printed and never copied into a backup, and no Rebecca database password is ever asked for, read or printed. The manager's info screen shows only whether a support link is set, not the link.
 
 ## The served page
 
 - No third-party requests of any kind; everything is inlined in one file.
 - Subscriber links in the Configuration Explorer stay masked until opened and are never written to the console.
 - The page asks not to be indexed and sends no referrer.
-- Live refresh accepts only a response in the shape the page expects from that panel — the page's own fields on 3X-UI, the panel's account record on PasarGuard and Rebecca — and stops on anything else.
+- Live refresh accepts only a response in the shape the page expects from that panel — the page's own fields on 3X-UI, the panel's account record on PasarGuard, Rebecca and IDONT-PANEL — and stops on anything else. ov-panel pages never start a poller.
 - A PasarGuard application's import link may not be a `javascript:`, `data:`, `file:` or similar address, and its download link must be a web address; its icon is never loaded.
 
 ## Reporting a vulnerability

@@ -47,12 +47,14 @@ row-template config
 
 It asks for the three fields in turn, showing the current value. Press Enter to keep a value, or type `-` to clear it.
 
-### From your panel's own settings (PasarGuard, Rebecca)
+<div id="from-your-panels-own-settings-pasarguard-rebecca" />
 
-PasarGuard and Rebecca keep a subscription title and a support link in their own settings. Row-Template can use them, so you do not type them twice (1.4.0):
+### From your panel's own settings (PasarGuard, Rebecca, IDONT-PANEL)
+
+PasarGuard, Rebecca and IDONT-PANEL keep a subscription title and a support link in their own settings. Row-Template can use them, so you do not type them twice (1.4.0; IDONT-PANEL, a PasarGuard fork, from 1.5.0):
 
 - **On a fresh interactive install** the installer shows them and asks `Use them for this page? [Y/n]`. Answer Enter to use them — the name and link questions are then skipped — or `n` to type your own.
-- **On an existing install**, open `row-template` → **2 — Reconfigure branding** → **7 — Use PasarGuard's (or Rebecca's) name and support link**, or run `RT_PANEL_BRANDING=1 row-template config`.
+- **On an existing install**, open `row-template` → **2 — Reconfigure branding** → **7 — Use PasarGuard's name and support link** — named after the panel there (`… Rebecca's …` or `Use IDONT PANEL's name and support link`) — or run `RT_PANEL_BRANDING=1 row-template config`.
 - **In a script**, set `RT_PANEL_BRANDING=1`. `RT_SERVICE_NAME` and `RT_SUPPORT_URL` still win for the field they set.
 
 The panels' own defaults — the title `Subscription` and the bare `https://t.me/` — are never offered, nor a PasarGuard title that still carries a per-subscriber placeholder such as `{USERNAME}`, and every value passes the same checks as one you type. The settings are only read, and only from a SQLite database; with MySQL, MariaDB or PostgreSQL nothing is offered.
@@ -77,7 +79,7 @@ A branding change never replaces a working page with a broken one:
 
 1. The current configuration and page are set aside.
 2. The new configuration is written, and the page is regenerated from it and validated.
-3. Only a page that passes validation is swapped in. On PasarGuard and Rebecca the copy in the panel's templates directory is replaced as well; the panel's selection is not touched, and nothing is restarted.
+3. Only a page that passes validation is swapped in. On PasarGuard, Rebecca and IDONT-PANEL the copy in the panel's templates directory is replaced as well, and on ov-panel the one template file is; the panel's selection is not touched, and nothing is restarted.
 4. If anything fails, the previous configuration and page are restored and the error is shown.
 
 ## How branding is stored

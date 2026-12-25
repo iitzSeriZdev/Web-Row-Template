@@ -10,13 +10,13 @@ Run `row-template` with no arguments, as root, in a terminal:
 row-template
 ```
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```text
   Row-Template / by iitzSeriZdev
   ------------------------------------------------------------
-  Version         1.4.0
+  Version         1.5.0
   3X-UI           3.8.5
   Status          Installed / Active
   Template        Row
@@ -30,7 +30,7 @@ row-template
 ```text
   Row-Template / by iitzSeriZdev
   ------------------------------------------------------------
-  Version         1.4.0
+  Version         1.5.0
   Panel           PasarGuard
   Status          Installed / Active
   Template        Row
@@ -44,7 +44,7 @@ row-template
 ```text
   Row-Template / by iitzSeriZdev
   ------------------------------------------------------------
-  Version         1.4.0
+  Version         1.5.0
   Panel           Rebecca
   Status          Installed / Active
   Template        Row
@@ -77,7 +77,7 @@ The status is decided from evidence — the files on disk and the panel's actual
 
 | Status | Meaning |
 |---|---|
-| **Installed / Active** | Installed, and the panel serves Row-Template: on 3X-UI its `subThemeDir` points at Row-Template; on PasarGuard `.env` selects the page; on Rebecca its subscription settings do. |
+| **Installed / Active** | Installed, and the panel serves Row-Template: on 3X-UI its `subThemeDir` points at Row-Template; on PasarGuard and IDONT-PANEL `.env` selects the page; on Rebecca its subscription settings do; on ov-panel the placed template is Row-Template's. |
 | **Installed / Not active** | Installed, but the panel serves another page. Use option **5**. |
 | **Installed / Activation unverified** | Installed; the panel's setting cannot be read here — on 3X-UI without `sqlite3` or the panel database, on Rebecca with MySQL/MariaDB or without `sqlite3`. |
 | **Installation damaged** | Files are missing or the live page fails validation. Run **3 — Verify**, then repair by re-running the installer. |
@@ -92,7 +92,7 @@ The status is decided from evidence — the files on disk and the panel's actual
 | **2 — Reconfigure branding** | Opens the submenu below. |
 | **3 — Verify installation** | Runs [`row-template verify`](/docs/management/verify/). |
 | **4 — Rollback** | Restores the newest valid backup, like `row-template rollback`. To pick a specific backup, use `row-template rollback --to` from the shell. |
-| **5 — Activate / Re-apply theme** | Shows the panel's current state and offers to point it at Row-Template, then runs the live checks. On PasarGuard and Rebecca it regenerates the page first and activates it as a transaction; where Rebecca's settings cannot be written, it places the page and prints the values to enter. Nothing is changed unless you confirm. [Activation →](/docs/installation/activation/) |
+| **5 — Activate / Re-apply theme** | Shows the panel's current state and offers to point it at Row-Template, then runs the live checks. On PasarGuard, Rebecca and IDONT-PANEL it regenerates the page first and activates it as a transaction; on ov-panel it puts the generated page back in place; where Rebecca's settings cannot be written, it places the page and prints the values to enter. Nothing is changed unless you confirm. [Activation →](/docs/installation/activation/) |
 | **6 — Installation info** | Version, developer, GitHub, the panel (on 3X-UI, its version), install directory, template, theme status, service, and whether a custom logo and a support URL are set. Never shows subscription links, IDs, credentials, `.env` contents or your support URL itself. |
 | **7 — Uninstall** | Runs [`row-template uninstall`](/docs/management/uninstall/), which asks for confirmation first. |
 | **0 — Exit** | Leaves the manager. |
@@ -110,7 +110,7 @@ The status is decided from evidence — the files on disk and the panel's actual
   0  Back
 ```
 
-Item **7** appears on PasarGuard and Rebecca only (1.4.0): it shows the title and support link in the panel's own subscription settings and, if you agree, uses them — see [Branding](/docs/configuration/branding/#from-your-panels-own-settings-pasarguard-rebecca). Each item changes one thing and regenerates the page safely — see [Branding](/docs/configuration/branding/) and [Switching templates](/docs/templates/choosing/#switch-an-existing-install).
+Item **7** appears on PasarGuard and Rebecca (1.4.0) and on IDONT-PANEL (1.5.0), named after the panel — `Use IDONT PANEL's name and support link` there: it shows the title and support link in the panel's own subscription settings and, if you agree, uses them — see [Branding](/docs/configuration/branding/#from-your-panels-own-settings-pasarguard-rebecca). Each item changes one thing and regenerates the page safely — see [Branding](/docs/configuration/branding/) and [Switching templates](/docs/templates/choosing/#switch-an-existing-install).
 
 ## Manager or commands?
 

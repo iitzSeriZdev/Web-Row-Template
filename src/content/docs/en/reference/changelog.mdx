@@ -5,9 +5,49 @@ description: What changed in each Row-Template release, with the notes that matt
 
 The full changelog, including internal and development changes, is [`CHANGELOG.md`](https://github.com/iitzSeriZdev/Row-Template/blob/main/CHANGELOG.md) in the repository.
 
+## 1.5.0
+
+<Badge variant="solid">Latest</Badge> *Released 25 December 2026.* The designs, redone. Fifteen of the seventeen designs are rebuilt from the first line of CSS to the last; **Notebook** and **Meter** are left byte-for-byte as they were, and two new designs, **Superr** and **Dot**, join the gallery. Three more panels can serve the page: **ov-panel** (OpenVPN), **IDONT-PANEL** (a PasarGuard fork) and **Ovira**, which the installer detects and honestly refuses to touch. Row stays the default design, and nothing changes for an existing install except what is listed below.
+
+### Added
+
+- **Two new designs.** **Superr** (order 18) — warm paper, cocoa ink, an orange marker accent and pill buttons; a single comfortable column whose cards lead with the figure that matters. **Dot** (order 19) — a dashboard on a grey dotted-paper ground, a white sheet, ink type and one red accent, led by the status block. Both meet the same contract as every other design: all 79 hooks, five locales, dark and light, right-to-left, no third-party request, one self-contained HTML file. [Preview them →](/docs/templates/)
+- **ov-panel support** (primeZdev/ov-panel, `RT_PANEL=openvpn`): the OpenVPN-only panel — FastAPI + Jinja2, `ov-panel.service`, `/opt/ov-panel`. The generated page replaces the panel's one template file, `/opt/ov-panel/frontend/templates/subscription.html`, the original is saved aside at `/etc/row-template/saved/ov-panel-subscription.html` (written once, never overwritten), and a running panel is restarted once. Rollback, uninstall and a failed activation's automatic rollback put the original back while it still matches the SHA-256 recorded at activation. The panel has no `/info` endpoint, so there is no live refresh, no online status and no app list. [Activation →](/docs/installation/activation/#ov-panel)
+- **IDONT-PANEL support** (durwinam/IDONT-PANEL, `RT_PANEL=idont`): a PasarGuard fork — same Jinja2 page context, same `/<token>/info` live refresh, same PasarGuard prelude and page. The page is placed at `/var/lib/idontpanel/templates/row-template/index.html` and selected by one marked block appended to `/opt/idontpanel/.env`; a running panel is restarted once (`docker compose up -d`), and uninstall returns `.env` to its exact previous bytes. The panel's own application list and announcement link work; on-hold subscriptions keep their duration on a live refresh. [Activation →](/docs/installation/activation/#idont-panel)
+- **Ovira: detected and refused** (Erfan-XRay/Ovira). Its subscription page is compiled into the panel and themed only in its own settings — there is no page file to place. The installer recognises an Ovira host, explains that, and stops before the first write; nothing is changed. [Troubleshooting →](/docs/help/troubleshooting/)
+- **A local emulator harness for the installer** (Git Bash plus shimmed `systemctl`, `sqlite3` and `docker`), used because no VPS, WSL or Docker was available on the development machine. Every installer capability of the three new panels is exercised there: 38 of 38 scenarios.
+
+### Fixed
+
+- **A `{#` selector in the redesign sheet could break the Jinja2 and pongo2 shells.** The minifier now keeps a space between a brace and a `#` selector, and the generated shells build again for every design.
+- **An install on a panel whose store is incomplete validated each shell twice.** The redundant second structural pass is skipped: 690 ms → 161 ms per shell for the fits check on the emulator host, about 10 s saved per store staging of 19 designs.
+- **The preview capture refused a freshly built tree**, and the pongo2 harness and preview fixture server failed on Windows hosts whose `TEMP` names a missing directory — both fixed.
+- **Two undefined design tokens** were corrected after the redesign, and the pulse and signature gauges now stretch to the full column.
+- **The frozen-set tests pin nineteen artifacts** rather than seventeen.
+- **The snapshot readers could not read the panel record from a format-2 snapshot** during a transaction's capture and the post-rollback confirmation; both now resolve either layout, pinned by a new test.
+- **An on-hold subscription on IDONT-PANEL lost its duration on a live refresh** — `on_hold_expire_duration` is now read for `idont` as for `pasarguard`, and an ov-panel page never starts a poller.
+- **The docs site builds again with the nineteenth design** (37 pages, all 19 designs in the gallery).
+
+### Changed
+
+- **Every design except Notebook and Meter is redone.** Row, Editorial, Canvas, Prism, Terminal, Pulse, Brutal, Arcade, Sketch, Signature, Saffron, Pulse Nova, Prism Nova, Terminal Nova and Arcade Nova were rebuilt as new designs: new token sheets, layouts, component CSS and right-to-left rules. Notebook and Meter keep their 1.4.0 design untouched.
+- **Artifact sizes.** All nineteen stay under the 280 KiB (286,720-byte) ceiling. The shared runtime adds about 60 bytes to every artifact (Notebook 284,995 → 285,338 B; Meter 283,802 → 284,145 B); the largest redesign change is +4,555 B (Terminal), and the smallest headroom is 170 B (Arcade).
+- **The page runtime recognises two more panels**: it never starts the poller for `openvpn`, and reads the on-hold duration for `idont` as for `pasarguard`.
+- **Docs and galleries** cover nineteen designs and six panel names (five supported, one under research).
+
+### Known limitations
+
+ov-panel has no live refresh and its OpenVPN download links are not drawn yet; Ovira is detected only; IDONT-PANEL's own name and support link are not read from its database at install; as before, PasarGuard application icons are not shown, the panel-branding offer reads SQLite only, PasarGuard's page title and Clash templates are not produced, Rebecca's Docker image is refused, and Rebecca on MySQL/MariaDB needs its page selected by hand. [All limitations →](/docs/reference/compatibility/#limitations-in-150)
+
+### Upgrading
+
+- **From 1.4.0, 1.3.x, 1.2.0 or 1.1.0**, on any existing panel: run `row-template update` once. Your design choice, branding and panel wiring are kept; the redesigned designs change their look, and Notebook and Meter keep theirs. [Details →](/docs/management/updating/#upgrading-from-140)
+- **To serve ov-panel or IDONT-PANEL**, run the installer on that panel's server (`RT_PANEL=openvpn` or `RT_PANEL=idont` when a script must name the panel). An existing install is not moved to another panel by an update. **Ovira** is refused.
+- A rollback restores the page and the recorded version, not the manager itself, and only the two newest backups are kept. [Details →](/docs/management/rollback/)
+
 ## 1.4.0
 
-<Badge variant="solid">Latest</Badge> *Released 28 September 2026.* Every country's flag on every platform; on PasarGuard, the applications and the announcement link you already set in the panel; live figures on PasarGuard and Rebecca; and the name and support link your panel holds, offered at install. Row stays the default design, and nothing changes for an existing install except what is listed below.
+*Released 28 September 2026.* Every country's flag on every platform; on PasarGuard, the applications and the announcement link you already set in the panel; live figures on PasarGuard and Rebecca; and the name and support link your panel holds, offered at install. Row stays the default design, and nothing changes for an existing install except what is listed below.
 
 ### Added
 

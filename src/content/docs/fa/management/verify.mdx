@@ -1,7 +1,7 @@
 ---
 title: بررسی نصب
 nav: Verify
-description: row-template verify روی 3X-UI، PasarGuard و Rebecca چه چیزهایی را بررسی می‌کند، هر خطی که چاپ می‌کند را چطور بخوانید، و کدام نتیجه‌ها خطا و کدام فقط هشدارند.
+description: row-template verify روی 3X-UI، PasarGuard، Rebecca، ov-panel و IDONT-PANEL چه چیزهایی را بررسی می‌کند، هر خطی که چاپ می‌کند را چطور بخوانید، و کدام نتیجه‌ها خطا و کدام فقط هشدارند.
 ---
 
 ```bash
@@ -49,7 +49,7 @@ row-template verify
 
 | نتیجه | خط | چه باید کرد |
 |---|---|---|
-| ok | `Template store verified (17 design(s)).` | — |
+| ok | `Template store verified (19 design(s)).` | — |
 | FAIL | `a template in the store does not match its checksum: …` | یک فایل طرح تغییر کرده؛ پیام نامش را می‌آورد. برای نصب دوبارهٔ مخزن `row-template update` را اجرا کنید. |
 | warn | `template store is incomplete (… of … designs); missing: …` | `row-template update` را اجرا کنید. |
 | warn | `templates were found outside the store at …; run 'row-template verify' as root to move them.` | `verify` را با root اجرا کنید. |
@@ -76,7 +76,7 @@ row-template verify
 
 ### پنل
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 | نتیجه | خط | چه باید کرد |
@@ -122,16 +122,48 @@ row-template verify
 | warn | `panel rebecca: … admin(s) override the subscription page for their own users; …` | کاربران آن ادمین‌ها صفحهٔ خودشان را می‌بینند. |
 
 </Tab>
+<Tab>
+
+| نتیجه | خط | چه باید کرد |
+|---|---|---|
+| ok | `ov-panel detected.` | — |
+| warn | `ov-panel was not detected on this host.` | `verify` را روی سرور پنل و با root اجرا کنید. |
+| ok | `ov-panel selects the Row-Template page, and the placed page is current.` | `subscription.html` گذاشته‌شده همان صفحهٔ تولیدشده است. |
+| FAIL | `ov-panel's Row-Template page is out of step (see above); …` | خط `panel openvpn:` بالای آن را بخوانید، سپس از منوی مدیریت دوباره اعمالش کنید (**5 — Activate / Re-apply theme**). |
+| — | `Live check skipped (not available for this panel layout).` | در ov-panel همیشه: هیچ نقطهٔ پایانی‌ای ندارد که صفحه‌ای را که ارائه می‌دهد گزارش کند. |
+| warn | `the running ov-panel does not use the Row-Template page yet; restart the panel.` | `systemctl restart ov-panel.service` و سپس دوباره بررسی کنید. |
+| warn | `ov-panel does not select the Row-Template page; activate it from the manager.` | [فعال کنید](/docs/installation/activation/#ov-panel). |
+| warn | `panel openvpn: …` | دلیل خود آداپتور، مثلاً صفحه‌ای که پس از جایگزینی توسط Row-Template تغییر کرده است. |
+
+</Tab>
+<Tab>
+
+| نتیجه | خط | چه باید کرد |
+|---|---|---|
+| ok | `IDONT PANEL detected.` | — |
+| warn | `IDONT PANEL was not detected on this host.` | `verify` را روی سرور پنل و با root اجرا کنید. |
+| ok | `IDONT PANEL selects the Row-Template page, and the placed page is current.` | `.env` صفحه را انتخاب می‌کند و نسخهٔ گذاشته‌شده همان است که همین حالا ساخته شده. |
+| FAIL | `IDONT PANEL's Row-Template page is out of step (see above); …` | خط `panel idont:` بالای آن را بخوانید، سپس از منوی مدیریت دوباره اعمالش کنید (**5 — Activate / Re-apply theme**). |
+| ok | `Live check: the running IDONT PANEL uses the Row-Template page.` | کانتینرِ در حال اجرا تنظیم را می‌خواند و صفحه را می‌بیند (نصب Docker). |
+| — | `Live check skipped (not available for this panel layout).` | نصب از سورس: کانتینری برای پرسیدن نیست. |
+| warn | `the running IDONT PANEL does not use the Row-Template page yet; restart the panel.` | `docker compose -f /opt/idontpanel/docker-compose.yml up -d` و سپس دوباره بررسی کنید. |
+| warn | `IDONT PANEL does not select the Row-Template page; activate it from the manager.` | [فعال کنید](/docs/installation/activation/#idont-panel). |
+| warn | `the IDONT PANEL configuration could not be read.` | `/opt/idontpanel/.env` را بررسی کنید و `verify` را با root اجرا کنید. |
+| warn | `panel idont: … admin(s) set their own subscription page (sub_template); …` | کاربران آن ادمین‌ها صفحهٔ خودشان را می‌بینند. |
+| warn | `panel idont: … admin(s) chose a catalogue template (subscription_template_key); …` | همان تمپلیت برای کاربران آن‌ها انتخاب `.env` را کنار می‌زند. |
+| warn | `panel idont: the panel's 'disable subscription template' setting is on, …` | مرورگرها اشتراک خام را می‌گیرند: این تنظیم را در پنل خاموش کنید. |
+
+</Tab>
 </Tabs>
 
 | نتیجه | خط | چه باید کرد |
 |---|---|---|
-| FAIL | `the panel components are missing; run 'row-template update'.` | PasarGuard و Rebecca از طریق فایل‌های همراه نصب‌کننده بررسی می‌شوند. `row-template update` را اجرا کنید. |
+| FAIL | `the panel components are missing; run 'row-template update'.` | PasarGuard، Rebecca، ov-panel و IDONT PANEL از طریق فایل‌های همراه نصب‌کننده بررسی می‌شوند. `row-template update` را اجرا کنید. |
 | warn | `leftover staging files found under the install root (possible interrupted update).` | پایین را ببینید. |
 
 ### بررسی‌های زنده
 
-`verify` یک اشتراک را دو بار به‌صورت محلی درخواست می‌کند — یک بار مانند مرورگر و یک بار مانند اپ VPN. در 3X-UI اشتراکی برای آزمایش را از طریق `sqlite3` پیدا می‌کند؛ در PasarGuard و Rebecca که Row-Template هرگز خودش دنبال لینک اشتراک نمی‌گردد، این بررسی‌ها فقط وقتی اجرا می‌شوند که لینکی را در `RT_SMOKE_URL` بدهید:
+`verify` یک اشتراک را دو بار به‌صورت محلی درخواست می‌کند — یک بار مانند مرورگر و یک بار مانند اپ VPN. در 3X-UI اشتراکی برای آزمایش را از طریق `sqlite3` پیدا می‌کند؛ در PasarGuard، Rebecca، ov-panel و IDONT-PANEL که Row-Template هرگز خودش دنبال لینک اشتراک نمی‌گردد، این بررسی‌ها فقط وقتی اجرا می‌شوند که لینکی را در `RT_SMOKE_URL` بدهید:
 
 ```bash
 RT_SMOKE_URL='https://your-panel.example.com/sub/…' row-template verify
@@ -150,7 +182,7 @@ RT_SMOKE_URL='https://your-panel.example.com/sub/…' row-template verify
 
 ## فایل‌های موقت باقی‌مانده
 
-هر فایلی که Row-Template جایگزین می‌کند اول با نامی موقت که با `.stage.` یا `.live.` شروع می‌شود نوشته و سپس جایگزین می‌شود. اگر فرمانی نیمه‌کاره رها شود — برق سرور برود یا پردازه کشته شود — ممکن است یکی از آن‌ها باقی بماند. این فایل‌ها هرگز استفاده نمی‌شوند. وقتی هیچ فرمان `row-template` در حال اجرا نیست، حذفشان بی‌خطر است (در PasarGuard و Rebecca از `/etc/row-template` استفاده کنید):
+هر فایلی که Row-Template جایگزین می‌کند اول با نامی موقت که با `.stage.` یا `.live.` شروع می‌شود نوشته و سپس جایگزین می‌شود. اگر فرمانی نیمه‌کاره رها شود — برق سرور برود یا پردازه کشته شود — ممکن است یکی از آن‌ها باقی بماند. این فایل‌ها هرگز استفاده نمی‌شوند. وقتی هیچ فرمان `row-template` در حال اجرا نیست، حذفشان بی‌خطر است (در PasarGuard، Rebecca، ov-panel و IDONT-PANEL از `/etc/row-template` استفاده کنید):
 
 ```bash
 find /etc/3x-ui/sub_templates/row-template -maxdepth 2 \( -name '.stage.*' -o -name '.live.*' \) -print -delete

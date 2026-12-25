@@ -4,17 +4,17 @@
 
 # Row-Template Docs
 
-The documentation site for [Row-Template](https://github.com/iitzSeriZdev/Row-Template), the self-contained, white-label subscription page for 3X-UI, PasarGuard and Rebecca panels.
+The documentation site for [Row-Template](https://github.com/iitzSeriZdev/Row-Template), the self-contained, white-label subscription page for 3X-UI, PasarGuard, Rebecca, ov-panel and IDONT-PANEL panels.
 
 **→ [iitzseridev.github.io/Web-Row-Template](https://iitzseridev.github.io/Web-Row-Template/)** · [فارسی](https://iitzseridev.github.io/Web-Row-Template/fa/)
 
-- **Installation** on 3X-UI, PasarGuard and Rebecca with the one-command installer, and a step-by-step manual install that also works on servers without GitHub access.
+- **Installation** on 3X-UI, PasarGuard, Rebecca, ov-panel and IDONT-PANEL with the one-command installer, and a step-by-step manual install that also works on servers without GitHub access.
 - **Every template** with a live, interactive preview: phone and desktop sizes, all five languages, light and dark.
 - **An error reference** covering every error and warning the installer can print — including the panel adapters and the activation transaction engine — with what it means and how to fix it, translated into Persian.
 - **Management**: the `row-template` command, the interactive manager, updating, backups and rollback, verify, uninstall.
 - **English and Persian**, right-to-left, with full-text search in both.
 
-Everything is written against the Row-Template 1.3.0 source: commands, paths and messages are exactly what the installer prints.
+Everything is written against the Row-Template 1.5.0 source: commands, paths and messages are exactly what the installer prints.
 
 ## Development
 

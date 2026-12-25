@@ -10,13 +10,13 @@ description: منوی row-template — آنچه داشبورد روی هر پن�
 row-template
 ```
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```text
   Row-Template / by iitzSeriZdev
   ------------------------------------------------------------
-  Version         1.4.0
+  Version         1.5.0
   3X-UI           3.8.5
   Status          Installed / Active
   Template        Row
@@ -30,7 +30,7 @@ row-template
 ```text
   Row-Template / by iitzSeriZdev
   ------------------------------------------------------------
-  Version         1.4.0
+  Version         1.5.0
   Panel           PasarGuard
   Status          Installed / Active
   Template        Row
@@ -44,7 +44,7 @@ row-template
 ```text
   Row-Template / by iitzSeriZdev
   ------------------------------------------------------------
-  Version         1.4.0
+  Version         1.5.0
   Panel           Rebecca
   Status          Installed / Active
   Template        Row
@@ -77,7 +77,7 @@ row-template
 
 | وضعیت | معنی |
 |---|---|
-| **Installed / Active** | نصب است و پنل Row-Template را ارائه می‌کند: در 3X-UI `subThemeDir` آن به Row-Template اشاره می‌کند؛ در PasarGuard فایل `.env` صفحه را انتخاب می‌کند؛ در Rebecca تنظیمات اشتراکش. |
+| **Installed / Active** | نصب است و پنل Row-Template را ارائه می‌کند: در 3X-UI `subThemeDir` آن به Row-Template اشاره می‌کند؛ در PasarGuard و IDONT-PANEL فایل `.env` صفحه را انتخاب می‌کند؛ در Rebecca تنظیمات اشتراکش؛ در ov-panel تمپلیت گذاشته‌شده همان صفحهٔ Row-Template است. |
 | **Installed / Not active** | نصب است، اما پنل صفحهٔ دیگری ارائه می‌کند. از گزینهٔ **5** استفاده کنید. |
 | **Installed / Activation unverified** | نصب است؛ تنظیم پنل اینجا خوانده نمی‌شود — در 3X-UI بدون `sqlite3` یا پایگاه‌دادهٔ پنل، در Rebecca با MySQL/MariaDB یا بدون `sqlite3`. |
 | **Installation damaged** | فایل‌هایی وجود ندارند یا صفحهٔ زنده در اعتبارسنجی رد می‌شود. **3 — Verify** را اجرا کنید و سپس با اجرای دوبارهٔ نصب‌کننده تعمیرش کنید. |
@@ -92,7 +92,7 @@ row-template
 | **2 — Reconfigure branding** | زیرمنوی پایین را باز می‌کند. |
 | **3 — Verify installation** | [`row-template verify`](/docs/management/verify/) را اجرا می‌کند. |
 | **4 — Rollback** | مثل `row-template rollback` جدیدترین پشتیبان معتبر را بازمی‌گرداند. برای انتخاب پشتیبانی مشخص، از `row-template rollback --to` در پوسته استفاده کنید. |
-| **5 — Activate / Re-apply theme** | وضعیت فعلی پنل را نشان می‌دهد و پیشنهاد می‌کند آن را به Row-Template متصل کند، سپس بررسی‌های زنده را اجرا می‌کند. در PasarGuard و Rebecca اول صفحه را دوباره می‌سازد و آن را به‌صورت تراکنش فعال می‌کند؛ جایی که تنظیمات Rebecca نوشته نمی‌شوند، صفحه را می‌گذارد و مقادیری را که باید وارد کنید چاپ می‌کند. تا تأیید نکنید چیزی تغییر نمی‌کند. [فعال‌سازی ←](/docs/installation/activation/) |
+| **5 — Activate / Re-apply theme** | وضعیت فعلی پنل را نشان می‌دهد و پیشنهاد می‌کند آن را به Row-Template متصل کند، سپس بررسی‌های زنده را اجرا می‌کند. در PasarGuard، Rebecca و IDONT-PANEL اول صفحه را دوباره می‌سازد و آن را به‌صورت تراکنش فعال می‌کند؛ در ov-panel صفحهٔ تولیدشده را دوباره سر جایش می‌گذارد؛ جایی که تنظیمات Rebecca نوشته نمی‌شوند، صفحه را می‌گذارد و مقادیری را که باید وارد کنید چاپ می‌کند. تا تأیید نکنید چیزی تغییر نمی‌کند. [فعال‌سازی ←](/docs/installation/activation/) |
 | **6 — Installation info** | نسخه، توسعه‌دهنده، GitHub، پنل (در 3X-UI، نسخهٔ آن)، پوشهٔ نصب، تمپلیت، وضعیت پوسته، سرویس، و اینکه لوگوی سفارشی و نشانی پشتیبانی تنظیم شده‌اند یا نه. هرگز لینک اشتراک، شناسه، اطلاعات ورود، محتوای `.env` یا خود نشانی پشتیبانی را نشان نمی‌دهد. |
 | **7 — Uninstall** | [`row-template uninstall`](/docs/management/uninstall/) را اجرا می‌کند که اول تأیید می‌گیرد. |
 | **0 — Exit** | از منو خارج می‌شود. |
@@ -110,7 +110,7 @@ row-template
   0  Back
 ```
 
-مورد **7** فقط در PasarGuard و Rebecca نمایش داده می‌شود (1.4.0): عنوان و لینک پشتیبانی موجود در تنظیمات اشتراک خود پنل را نشان می‌دهد و اگر موافق باشید از آن‌ها استفاده می‌کند — [برندینگ](/docs/configuration/branding/#from-your-panels-own-settings-pasarguard-rebecca) را ببینید. هر مورد یک چیز را تغییر می‌دهد و صفحه را با اطمینان دوباره می‌سازد — [برندینگ](/docs/configuration/branding/) و [تعویض تمپلیت](/docs/templates/choosing/#switch-an-existing-install) را ببینید.
+مورد **7** در PasarGuard و Rebecca (1.4.0) و در IDONT-PANEL (1.5.0) نمایش داده می‌شود، به نام همان پنل — `Use IDONT PANEL's name and support link` در آن‌جا: عنوان و لینک پشتیبانی موجود در تنظیمات اشتراک خود پنل را نشان می‌دهد و اگر موافق باشید از آن‌ها استفاده می‌کند — [برندینگ](/docs/configuration/branding/#from-your-panels-own-settings-pasarguard-rebecca) را ببینید. هر مورد یک چیز را تغییر می‌دهد و صفحه را با اطمینان دوباره می‌سازد — [برندینگ](/docs/configuration/branding/) و [تعویض تمپلیت](/docs/templates/choosing/#switch-an-existing-install) را ببینید.
 
 <div id="manager-or-commands" />
 

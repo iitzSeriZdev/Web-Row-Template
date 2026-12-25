@@ -1,7 +1,7 @@
 ---
 title: Verifying an Installation
 nav: Verify
-description: What row-template verify checks on 3X-UI, PasarGuard and Rebecca, how to read every line it prints, and which results are failures and which are only warnings.
+description: What row-template verify checks on 3X-UI, PasarGuard, Rebecca, ov-panel and IDONT-PANEL, how to read every line it prints, and which results are failures and which are only warnings.
 ---
 
 ```bash
@@ -49,7 +49,7 @@ The last line sums it up:
 
 | Result | Line | What to do |
 |---|---|---|
-| ok | `Template store verified (17 design(s)).` | — |
+| ok | `Template store verified (19 design(s)).` | — |
 | FAIL | `a template in the store does not match its checksum: …` | A design file was altered; the message names it. Run `row-template update` to reinstall the store. |
 | warn | `template store is incomplete (… of … designs); missing: …` | Run `row-template update`. |
 | warn | `templates were found outside the store at …; run 'row-template verify' as root to move them.` | Run `verify` as root. |
@@ -76,7 +76,7 @@ The last line sums it up:
 
 ### The panel
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 | Result | Line | What to do |
@@ -122,16 +122,48 @@ The last line sums it up:
 | warn | `panel rebecca: … admin(s) override the subscription page for their own users; …` | Those admins' users keep their own page. |
 
 </Tab>
+<Tab>
+
+| Result | Line | What to do |
+|---|---|---|
+| ok | `ov-panel detected.` | — |
+| warn | `ov-panel was not detected on this host.` | Run `verify` on the panel's server, as root. |
+| ok | `ov-panel selects the Row-Template page, and the placed page is current.` | The placed `subscription.html` is the generated page. |
+| FAIL | `ov-panel's Row-Template page is out of step (see above); …` | Read the `panel openvpn:` line above it, then re-apply from the manager (**5 — Activate / Re-apply theme**). |
+| — | `Live check skipped (not available for this panel layout).` | Always, on ov-panel: it has no endpoint that reports the page it serves. |
+| warn | `the running ov-panel does not use the Row-Template page yet; restart the panel.` | `systemctl restart ov-panel.service`, then verify again. |
+| warn | `ov-panel does not select the Row-Template page; activate it from the manager.` | [Activate](/docs/installation/activation/#ov-panel). |
+| warn | `panel openvpn: …` | The adapter's own reason, such as a page changed after Row-Template replaced it. |
+
+</Tab>
+<Tab>
+
+| Result | Line | What to do |
+|---|---|---|
+| ok | `IDONT PANEL detected.` | — |
+| warn | `IDONT PANEL was not detected on this host.` | Run `verify` on the panel's server, as root. |
+| ok | `IDONT PANEL selects the Row-Template page, and the placed page is current.` | `.env` selects the page, and the placed copy is the one just generated. |
+| FAIL | `IDONT PANEL's Row-Template page is out of step (see above); …` | Read the `panel idont:` line above it, then re-apply from the manager (**5 — Activate / Re-apply theme**). |
+| ok | `Live check: the running IDONT PANEL uses the Row-Template page.` | The running container reads the setting and can see the page (Docker install). |
+| — | `Live check skipped (not available for this panel layout).` | A source install: there is no container to ask. |
+| warn | `the running IDONT PANEL does not use the Row-Template page yet; restart the panel.` | `docker compose -f /opt/idontpanel/docker-compose.yml up -d`, then verify again. |
+| warn | `IDONT PANEL does not select the Row-Template page; activate it from the manager.` | [Activate](/docs/installation/activation/#idont-panel). |
+| warn | `the IDONT PANEL configuration could not be read.` | Check `/opt/idontpanel/.env`, and run `verify` as root. |
+| warn | `panel idont: … admin(s) set their own subscription page (sub_template); …` | Those admins' users keep their own page. |
+| warn | `panel idont: … admin(s) chose a catalogue template (subscription_template_key); …` | That template overrides the `.env` selection for their users. |
+| warn | `panel idont: the panel's 'disable subscription template' setting is on, …` | Browsers get the raw subscription: turn the setting off in the panel. |
+
+</Tab>
 </Tabs>
 
 | Result | Line | What to do |
 |---|---|---|
-| FAIL | `the panel components are missing; run 'row-template update'.` | PasarGuard and Rebecca are checked through the installer's companion files. Run `row-template update`. |
+| FAIL | `the panel components are missing; run 'row-template update'.` | PasarGuard, Rebecca, ov-panel and IDONT PANEL are checked through the installer's companion files. Run `row-template update`. |
 | warn | `leftover staging files found under the install root (possible interrupted update).` | See below. |
 
 ### Live checks
 
-`verify` requests a subscription locally twice — once as a browser, once as a VPN app. On 3X-UI it finds a client's subscription to test with through `sqlite3`; on PasarGuard and Rebecca, where Row-Template never looks up a subscription link itself, the checks run only when you give one in `RT_SMOKE_URL`:
+`verify` requests a subscription locally twice — once as a browser, once as a VPN app. On 3X-UI it finds a client's subscription to test with through `sqlite3`; on PasarGuard, Rebecca, ov-panel and IDONT-PANEL, where Row-Template never looks up a subscription link itself, the checks run only when you give one in `RT_SMOKE_URL`:
 
 ```bash
 RT_SMOKE_URL='https://your-panel.example.com/sub/…' row-template verify
@@ -150,7 +182,7 @@ Never paste the subscription link you use for `RT_SMOKE_URL` into a bug report.
 
 ## Leftover staging files
 
-Every file Row-Template replaces is first written under a temporary name starting with `.stage.` or `.live.`, then renamed into place. If a command was interrupted — the server lost power, or the process was killed — one can be left behind. They are never used. When no `row-template` command is running, it is safe to delete them (on PasarGuard and Rebecca, use `/etc/row-template`):
+Every file Row-Template replaces is first written under a temporary name starting with `.stage.` or `.live.`, then renamed into place. If a command was interrupted — the server lost power, or the process was killed — one can be left behind. They are never used. When no `row-template` command is running, it is safe to delete them (on PasarGuard, Rebecca, ov-panel and IDONT-PANEL, use `/etc/row-template`):
 
 ```bash
 find /etc/3x-ui/sub_templates/row-template -maxdepth 2 \( -name '.stage.*' -o -name '.live.*' \) -print -delete

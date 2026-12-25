@@ -4,7 +4,7 @@ nav: مرجع CLI
 description: همهٔ فرمان‌های row-template، گزینه‌هایشان، اینکه به root نیاز دارند یا نه، آنچه چاپ می‌کنند و کد خروجشان.
 ---
 
-نصب‌کننده یک فرمان روی سرور شما می‌گذارد: `/usr/local/bin/row-template`. این فرمان فقط یک راه‌انداز ساده برای کتابخانهٔ مدیریتی در پوشهٔ نصب است — `/etc/3x-ui/sub_templates/row-template` در 3X-UI و `/etc/row-template` در PasarGuard و Rebecca. فرمان‌ها روی همهٔ پنل‌ها یکسان‌اند.
+نصب‌کننده یک فرمان روی سرور شما می‌گذارد: `/usr/local/bin/row-template`. این فرمان فقط یک راه‌انداز ساده برای کتابخانهٔ مدیریتی در پوشهٔ نصب است — `/etc/3x-ui/sub_templates/row-template` در 3X-UI و `/etc/row-template` در PasarGuard، Rebecca، ov-panel و IDONT-PANEL. فرمان‌ها روی همهٔ پنل‌ها یکسان‌اند.
 
 ```bash
 row-template <command> [options]
@@ -39,11 +39,11 @@ row-template <command> [options]
 row-template version
 ```
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 ```text
-Row-Template 1.4.0
+Row-Template 1.5.0
 Panel: 3X-UI
 Supported 3x-ui minimum: 3.6.0
 Detected 3x-ui: 3.8.5
@@ -53,7 +53,7 @@ Detected 3x-ui: 3.8.5
 <Tab>
 
 ```text
-Row-Template 1.4.0
+Row-Template 1.5.0
 Panel: PasarGuard
 ```
 
@@ -61,8 +61,24 @@ Panel: PasarGuard
 <Tab>
 
 ```text
-Row-Template 1.4.0
+Row-Template 1.5.0
 Panel: Rebecca
+```
+
+</Tab>
+<Tab>
+
+```text
+Row-Template 1.5.0
+Panel: ov-panel
+```
+
+</Tab>
+<Tab>
+
+```text
+Row-Template 1.5.0
+Panel: IDONT PANEL
 ```
 
 </Tab>
@@ -88,7 +104,7 @@ Panel: Rebecca
   FAIL verification FAILED (1 hard issue(s), 1 warning(s)).
 ```
 
-خطوط `ok` به خروجی استاندارد و خطوط `warn` و `FAIL` به خروجی خطا می‌روند. پیام‌های آداپتور پنل با نام پنل شروع می‌شوند، مثل `panel pasarguard:` یا `panel rebecca:`. رنگ فقط در ترمینال استفاده می‌شود و هرگز وقتی `NO_COLOR` تنظیم شده باشد. همهٔ پیام‌های `warn` و `FAIL` در [مرجع خطاها](/docs/help/errors/) توضیح داده شده‌اند.
+خطوط `ok` به خروجی استاندارد و خطوط `warn` و `FAIL` به خروجی خطا می‌روند. پیام‌های آداپتور پنل با نام پنل شروع می‌شوند، مثل `panel pasarguard:`، `panel rebecca:`، `panel openvpn:` یا `panel idont:`. رنگ فقط در ترمینال استفاده می‌شود و هرگز وقتی `NO_COLOR` تنظیم شده باشد. همهٔ پیام‌های `warn` و `FAIL` در [مرجع خطاها](/docs/help/errors/) توضیح داده شده‌اند.
 
 ## کد خروج
 

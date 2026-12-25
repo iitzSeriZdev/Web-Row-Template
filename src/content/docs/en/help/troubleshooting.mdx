@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Symptoms, their usual causes and the fix — on 3X-UI, PasarGuard and Rebecca, from a page that does not appear to a logo that is refused. Start with row-template verify.
+description: Symptoms, their usual causes and the fix — on 3X-UI, PasarGuard, Rebecca, ov-panel and IDONT-PANEL, from a page that does not appear to a logo that is refused. Start with row-template verify.
 ---
 
 Most problems show up in one command. Run it first, as root:
@@ -17,7 +17,7 @@ Every line it prints is explained in [Verifying an installation](/docs/managemen
 
 ## Subscribers still see the panel's built-in page
 
-<Tabs labels={["3X-UI", "PasarGuard", "Rebecca"]} sync="panel">
+<Tabs labels={["3X-UI", "PasarGuard", "Rebecca", "ov-panel", "IDONT-PANEL"]} sync="panel">
 <Tab>
 
 1. **Check the setting.** In **Panel Settings → Subscription**, **Sub Theme Directory** must be exactly `/etc/3x-ui/sub_templates/row-template` — no trailing slash or spaces.
@@ -41,6 +41,21 @@ Every line it prints is explained in [Verifying an installation](/docs/managemen
 3. **Check admin overrides.** An admin with their own subscription template settings keeps them for their users; `verify` reports how many.
 
 </Tab>
+<Tab>
+
+1. **Run `row-template verify`.** `ov-panel selects the Row-Template page, and the placed page is current` confirms that `/opt/ov-panel/frontend/templates/subscription.html` is the generated page.
+2. **Restart the panel** if verify says the running ov-panel does not use the page yet: `systemctl restart ov-panel.service`. The panel renders its one template file through Jinja2 and reloads it on restart.
+3. **Check the file was not changed.** An update of ov-panel can install its own `subscription.html` over Row-Template's. `verify` reports it; run `row-template` and choose **5 — Activate / Re-apply theme** to put the page back — the saved original stays intact, so uninstall and rollback still restore it.
+
+</Tab>
+<Tab>
+
+1. **Run `row-template verify`.** `IDONT PANEL selects the Row-Template page, and the placed page is current` confirms the files and `.env`.
+2. **Restart the panel** if verify says the running IDONT PANEL does not use the page yet: `docker compose -f /opt/idontpanel/docker-compose.yml up -d` (Docker install) or `systemctl restart pasarguard.service` (source install). The panel reads `.env` only when it starts.
+3. **Check your own `.env` lines.** A `SUBSCRIPTION_PAGE_TEMPLATE` line of yours **below** the Row-Template block wins, because the last assignment counts.
+4. **Check what still takes precedence.** An admin with their own subscription template, or with a catalogue template chosen in the panel, keeps it for their users, and the **disable subscription template** setting makes the panel send browsers the raw subscription instead of any page. `verify` reports all of them.
+
+</Tab>
 </Tabs>
 
 If `verify` passes but your browser still shows the old page, something between you and the panel — a CDN or caching proxy — may be serving a stored copy.
@@ -49,17 +64,21 @@ If `verify` passes but your browser still shows the old page, something between 
 
 `panel rebecca: this is Rebecca 0.0.x, the Python edition …` — Docker Hub's `rebeccapanel/rebecca` image is still the 0.0.x Python edition, which cannot render Row-Template's Rebecca page; with it, Rebecca would accept the setting and silently keep serving its own page. The installer refuses it before changing anything. Install Rebecca **1.x**, the Go edition, with Rebecca's binary installer (`rebecca-binary.sh`) — the install Row-Template is tested against — then run the installer again.
 
+## The installer refuses Ovira
+
+`Ovira detected, but Row-Template cannot install a subscription page on Ovira.` — Ovira's subscription page is compiled into its closed-source binary and themed only through its own dashboard (**Settings → Subscription page**: theme, accent, brand name, support link). There is no page file to place, so Row-Template only detects Ovira and says so before changing anything. Nothing was changed; the installer exits with an error.
+
 ## The installer says more than one panel is installed
 
-`more than one panel is installed here (…); choose one with RT_PANEL=3xui|pasarguard|rebecca.` — the server runs several supported panels, and a scripted install cannot ask which one to serve. Run the installer again with `RT_PANEL` set to that panel, or run it in a terminal and pick it from the list. One installation serves one panel.
+`more than one panel is installed here (…); choose one with RT_PANEL=<panel id> (3xui pasarguard rebecca openvpn idont ovira).` — the server runs several supported panels, and a scripted install cannot ask which one to serve. Run the installer again with `RT_PANEL` set to that panel (`openvpn` is ov-panel, `idont` is IDONT-PANEL), or run it in a terminal and pick it from the list. One installation serves one panel.
 
 ## The installer says no supported panel was found
 
-`no supported panel was detected on this host: …` — the installer found neither 3X-UI nor PasarGuard nor Rebecca. A panel counts as installed only when two independent signs of it agree (see [Requirements](/docs/requirements/#check-your-panel)); if a line above says a panel *looks partly installed*, finish or repair that panel's installation. Row-Template must be installed on the same server as the panel. For 3X-UI, the installer looks for `/usr/local/x-ui/x-ui`, `/usr/local/bin/x-ui`, an `x-ui` command on the `PATH`, or a systemd unit named `x-ui.service`; a 3X-UI in a container or under another name is not detected.
+`no supported panel was detected on this host: …` — the installer found none of 3X-UI, PasarGuard, Rebecca, ov-panel, IDONT-PANEL or Ovira. A panel counts as installed only when two independent signs of it agree (see [Requirements](/docs/requirements/#check-your-panel)); if a line above says a panel *looks partly installed*, finish or repair that panel's installation. Row-Template must be installed on the same server as the panel. For 3X-UI, the installer looks for `/usr/local/x-ui/x-ui`, `/usr/local/bin/x-ui`, an `x-ui` command on the `PATH`, or a systemd unit named `x-ui.service`; a 3X-UI in a container or under another name is not detected.
 
 ## Activation failed and was rolled back
 
-On PasarGuard and Rebecca, activation is a transaction: if a step fails, the panel's settings are restored from the snapshot taken just before, and you see `… was restored exactly to its state before the attempt.` Row-Template stays installed. Read the `panel pasarguard:` or `panel rebecca:` line above it for the cause — often a panel that could not be restarted, or a `CUSTOM_TEMPLATES_DIRECTORY` outside the folder the container shares — fix it, then run `row-template` and choose **5 — Activate / Re-apply theme**.
+On PasarGuard, Rebecca, ov-panel and IDONT-PANEL, activation is a transaction: if a step fails, the panel's state is restored from the snapshot taken just before, and you see `… was restored exactly to its state before the attempt.` Row-Template stays installed. Read the `panel pasarguard:`, `panel rebecca:`, `panel openvpn:` or `panel idont:` line above it for the cause — often a panel that could not be restarted, a `CUSTOM_TEMPLATES_DIRECTORY` outside the folder the container shares, or an ov-panel page that was changed after Row-Template replaced it — fix it, then run `row-template` and choose **5 — Activate / Re-apply theme**.
 
 ## VPN apps receive HTML instead of their configuration
 
@@ -67,7 +86,7 @@ On PasarGuard and Rebecca, activation is a transaction: if a step fails, the pan
 
 ## The page shows, but the figures never update
 
-The page refreshes by asking your panel for the figures: on 3X-UI its own address with `?format=info`, on PasarGuard and Rebecca the panel's `/<token>/info` address (1.4.0; on 1.3.x those two panels did not refresh at all). If a reverse proxy strips the query string or does not pass that address through, the page keeps the figures it was served with, and its footer says **Live updates stopped.** or **Live updates are not available on this panel**. Let the address through to the panel like the subscription address itself. A response the page does not recognise stops refreshing on purpose; reloading the page starts it again.
+The page refreshes by asking your panel for the figures: on 3X-UI its own address with `?format=info`; on PasarGuard and Rebecca (since 1.4.0) and IDONT-PANEL (since 1.5.0) the panel's `/<token>/info` address. **ov-panel has no live endpoint**, so there the footer says **Live updates are not available on this panel** and the page keeps the figures it was served with — that is by design, not a fault. On the other panels, if a reverse proxy strips the query string or does not pass that address through, the page keeps the figures it was served with, and its footer says **Live updates stopped.** or **Live updates are not available on this panel**. Let the address through to the panel like the subscription address itself. A response the page does not recognise stops refreshing on purpose; reloading the page starts it again.
 
 ## Automatic activation is unavailable
 
