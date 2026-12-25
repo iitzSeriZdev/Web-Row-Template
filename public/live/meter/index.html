@@ -1228,32 +1228,17 @@ line-height: 1.45;
 opacity: 0.75;
 white-space: normal;
 overflow-wrap: anywhere;
-}
-
-.client-head:has(> .client-desc),
-.client-head:has(> .client-dl) {
-flex-wrap: wrap;
-}
-
-.client-desc {
 inline-size: 100%;
 }
 
-.client-dl {
-inline-size: fit-content;
-flex-basis: 100%;
-justify-self: start;
-margin-block-start: 0.125rem;
-font-size: var(--fs-caption, 0.8125rem);
-}
+.client-head:has(> .client-desc),.client-head:has(> .client-dl){flex-wrap:wrap}
+.client-dl{inline-size:fit-content;flex-basis:100%;justify-self:start;margin-block-start:.125rem;font-size:var(--fs-caption,.8125rem)}
 
-#platform-tabs:has(> :nth-child(5)) {
-flex-wrap: wrap;
-}
+#platform-tabs:has(> :nth-child(5)){flex-wrap:wrap}
+#platform-tabs:has(> :nth-child(5)) > [role="tab"]{min-inline-size:max-content}
 
-#platform-tabs:has(> :nth-child(5)) > [role="tab"] {
-min-inline-size: max-content;
-}
+.menu{display:block}
+.menu[hidden]{display:none}
 </style>
 <script>(function () {
 'use strict';
@@ -1397,8 +1382,8 @@ window.__row = {
   data-download-byte="34359738368"
   data-upload-byte="6871947674"
   data-total-byte="107374182400"
-  data-expire="1802019902"
-  data-last-online="1798131812150"
+  data-expire="1802110480"
+  data-last-online="1798222390120"
   data-sub-url="https://sub.example.com/sub/e3b0c44298fc1c14"
   data-sub-json-url="https://sub.example.com/json/e3b0c44298fc1c14"
   data-sub-clash-url="https://sub.example.com/clash/e3b0c44298fc1c14"
